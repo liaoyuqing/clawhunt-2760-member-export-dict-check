@@ -24,11 +24,11 @@ python -m pytest -q
 预期输出（实测，见 `logs/pytest-clean.log`，末尾汇总行为）：
 
 ```
-58 passed in 3.44s
+58 passed in 3.34s
 ```
 
 每次运行耗时不同，判定标准是汇总行里的 `58 passed` 与退出码 0；本仓库 `logs/exit-codes.log` 记录了本次交付时的真实退出码。
-公开可访问性复核：把仓库归档（`https://codeload.github.com/<owner>/<repo>/tar.gz/refs/heads/main`）解包到空目录，在里面跑**同一条** `python -m pytest -q`，得到的汇总行仍是 `58 passed in 3.19s`——没有 `-m` 过滤、没有 skip，两次必须是同一个数字。`build_report.py` 在该目录同样 31/31，`run_matrix.py` 同样 survivors=0。
+公开可访问性复核：把仓库归档（`https://codeload.github.com/<owner>/<repo>/tar.gz/refs/heads/main`）解包到空目录，在里面跑**同一条** `python -m pytest -q`，得到的汇总行仍是 `58 passed`——没有 `-m` 过滤、没有 skip，两次必须是同一个数字。`build_report.py` 在该目录同样 31/31，`run_matrix.py` 同样 survivors=0。
 
 
 再生成运行报告与全部证据：

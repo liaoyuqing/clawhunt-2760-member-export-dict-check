@@ -1,12 +1,12 @@
-generated_at: 2026-11-29T05:52:28Z
+generated_at: 2026-11-29T06:25:58Z
 python: 3.11.9
 platform: Windows 10
 command: python -m pytest -q
-.............F...F..F................................F....               [100%]
+.............F...F..F.....................................               [100%]
 ================================== FAILURES ===================================
 _________________ test_header_matches_dictionary[csv-contact] _________________
 
-full_export = ExportRun(job_id='85c7790a-eb80-4613-8084-fc32f620e61d', export_id='exp-576df1f49f79', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+full_export = ExportRun(job_id='cfbb0f6c-e035-4ef9-85bb-c6fc251746c8', export_id='exp-bf034e94129a', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
 dictionary = {'dictionary_version': '1.0', 'frozen_at': '2026-11-02', 'notes': ['field names are compared verbatim: no case folding...ect carries the platform audit columns id / created_at / updated_at'], 'object_version': 'member-space-export-v1', ...}
 object_name = 'contact', fmt = 'csv'
 
@@ -30,7 +30,7 @@ E        +  where False = HeaderDiff(object_name='contact', fmt='csv', expected=
 tests\test_ac2_dictionary.py:38: AssertionError
 ________________ test_header_matches_dictionary[xlsx-contact] _________________
 
-full_export = ExportRun(job_id='85c7790a-eb80-4613-8084-fc32f620e61d', export_id='exp-576df1f49f79', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+full_export = ExportRun(job_id='cfbb0f6c-e035-4ef9-85bb-c6fc251746c8', export_id='exp-bf034e94129a', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
 dictionary = {'dictionary_version': '1.0', 'frozen_at': '2026-11-02', 'notes': ['field names are compared verbatim: no case folding...ect carries the platform audit columns id / created_at / updated_at'], 'object_version': 'member-space-export-v1', ...}
 object_name = 'contact', fmt = 'xlsx'
 
@@ -54,7 +54,7 @@ E        +  where False = HeaderDiff(object_name='contact', fmt='xlsx', expected
 tests\test_ac2_dictionary.py:38: AssertionError
 ________________ test_header_order_matches_dictionary_exactly _________________
 
-full_export = ExportRun(job_id='85c7790a-eb80-4613-8084-fc32f620e61d', export_id='exp-576df1f49f79', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+full_export = ExportRun(job_id='cfbb0f6c-e035-4ef9-85bb-c6fc251746c8', export_id='exp-bf034e94129a', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
 dictionary = {'dictionary_version': '1.0', 'frozen_at': '2026-11-02', 'notes': ['field names are compared verbatim: no case folding...ect carries the platform audit columns id / created_at / updated_at'], 'object_version': 'member-space-export-v1', ...}
 
     def test_header_order_matches_dictionary_exactly(full_export, dictionary):
@@ -69,43 +69,8 @@ E             Left contains one more item: 'deleted_at'
 E             Use -v to get more diff
 
 tests\test_ac2_dictionary.py:49: AssertionError
-_________ test_two_independent_instances_produce_byte_identical_files _________
-
-client = <httpx.Client object at 0x00000228D803F3D0>
-admin_headers = {'Authorization': 'Bearer admin@member-space.test'}
-
-    def test_two_independent_instances_produce_byte_identical_files(client, admin_headers):
-        """Run the whole export twice and compare the bytes, not just the row counts."""
-        payloads = []
-        for _ in range(2):
-            started = client.post("/admin/export", json={"scope": "all"}, headers=admin_headers)
-            assert started.status_code == 200, started.text
-            job_id = started.json()["job_id"]
-            body = poll_until_done(client, job_id)
-            files = {}
-            for entry in body["files"]:
-                downloaded = client.get(
-                    "/admin/export/" + job_id + "/files/" + entry["filename"]
-                )
-                assert downloaded.status_code == 200
-                files[entry["filename"]] = downloaded.content
-            payloads.append((body["row_counts"], files))
-        first_counts, first_files = payloads[0]
-        second_counts, second_files = payloads[1]
-        assert first_counts == second_counts
-        assert sorted(first_files) == sorted(second_files)
-        for name in sorted(first_files):
->           assert first_files[name] == second_files[name], name + " differs between runs"
-E           AssertionError: company.xlsx differs between runs
-E           assert b'PK\x03\x04\...0\x00\x00\x00' == b'PK\x03\x04\...0\x00\x00\x00'
-E             
-E             At index 2092 diff: b'\xa8' != b'\xa9'
-E             Use -v to get more diff
-
-tests\test_reproducibility.py:84: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/test_ac2_dictionary.py::test_header_matches_dictionary[csv-contact]
 FAILED tests/test_ac2_dictionary.py::test_header_matches_dictionary[xlsx-contact]
 FAILED tests/test_ac2_dictionary.py::test_header_order_matches_dictionary_exactly
-FAILED tests/test_reproducibility.py::test_two_independent_instances_produce_byte_identical_files
-4 failed, 54 passed in 3.72s
+3 failed, 55 passed in 4.20s

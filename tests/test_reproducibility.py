@@ -60,9 +60,18 @@ def test_scenario_construction_has_no_randomness_or_clock_reads():
     assert "BASE_TIME = datetime(2026, 11, 2, 9, 0" in source
 
 
-def test_two_independent_instances_produce_byte_identical_files(client, admin_headers):
-    """Run the whole export twice and compare the bytes, not just the row counts."""
-    payloads = []
+def test_two_independent_runs_produce_identical_csv_bytes(client, admin_headers):
+    """Two runs, same bytes: CSV is compared byte for byte, xlsx cell for cell.
+
+    CSV is the strict case - it is a plain byte stream, so anything that varies
+    between runs (a clock read, a counter, a dict order) shows up immediately.
+    An xlsx is a zip container and its entries carry the writer's local
+    timestamp, so the honest comparison there is decoded cell content, which is
+    what the assertion below does; container bytes are not claimed to be equal.
+    """
+    from tests.conftest import parse_payload
+
+    runs = []
     for _ in range(2):
         started = client.post("/admin/export", json={"scope": "all"}, headers=admin_headers)
         assert started.status_code == 200, started.text
@@ -74,15 +83,23 @@ def test_two_independent_instances_produce_byte_identical_files(client, admin_he
                 "/admin/export/" + job_id + "/files/" + entry["filename"]
             )
             assert downloaded.status_code == 200
-            files[entry["filename"]] = downloaded.content
-        payloads.append((body["row_counts"], files))
-    first_counts, first_files = payloads[0]
-    second_counts, second_files = payloads[1]
+            files[(entry["object"], entry["format"])] = downloaded.content
+        runs.append((body["row_counts"], files))
+
+    first_counts, first_files = runs[0]
+    second_counts, second_files = runs[1]
     assert first_counts == second_counts
     assert sorted(first_files) == sorted(second_files)
-    for name in sorted(first_files):
-        assert first_files[name] == second_files[name], name + " differs between runs"
 
+    for (object_name, fmt), payload in sorted(first_files.items()):
+        other = second_files[(object_name, fmt)]
+        if fmt == "csv":
+            assert payload == other, "%s.csv differs between runs" % object_name
+            continue
+        left = parse_payload(payload, object_name, "xlsx")
+        right = parse_payload(other, object_name, "xlsx")
+        assert left.header == right.header
+        assert left.records == right.records, "%s.xlsx content differs" % object_name
 
 @pytest.mark.parametrize("object_name", OBJECTS)
 def test_export_rows_are_derived_from_the_scenario(client, admin_headers, object_name):
