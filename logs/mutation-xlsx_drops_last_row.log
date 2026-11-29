@@ -1,0 +1,171 @@
+generated_at: 2026-11-29T04:49:08Z
+python: 3.11.9
+platform: Windows 10
+command: python -m pytest -q
+.FFFF.F........................F..................                       [100%]
+================================== FAILURES ===================================
+____________ test_row_count_matches_statistics_per_object[company] ____________
+
+client = <httpx.Client object at 0x000001917E440150>
+admin_headers = {'Authorization': 'Bearer admin@member-space.test'}
+full_export = ExportRun(job_id='64604dc5-7ed2-4ff4-8746-1e2bc1022109', export_id='exp-1e481a00b81c', scope='all', operator='admin@me...T12:02:00Z']], physical_lines=400, declared_dimension=(400, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+object_name = 'company'
+
+    @pytest.mark.parametrize("object_name", OBJECTS)
+    def test_row_count_matches_statistics_per_object(client, admin_headers, full_export, object_name):
+        statistics = client.get(
+            "/api/v1/export/statistics?scope=all", headers=admin_headers
+        )
+        assert statistics.status_code == 200, statistics.text
+        body = statistics.json()
+        assert body["filter"] == "deleted_at IS NULL"
+        api_count = body["counts"][object_name]
+    
+        report = reconcile(
+            object_name,
+            api_count,
+            full_export.csv_table(object_name),
+            full_export.xlsx_table(object_name),
+        )
+>       assert report.ok, chr(10).join([report.line()] + report.mismatches)
+E       AssertionError: company      api= 100 csv= 100 xlsx=  99 csv_nonempty= 100 xlsx_nonempty=  99 csv_physical= 101 xlsx_dimension= 100 FAIL
+E         xlsx rows 99 != api count 100
+E         csv rows 100 != xlsx rows 99
+E       assert False
+E        +  where False = RowCountReport(object_name='company', api_count=100, csv_rows=100, xlsx_rows=99, csv_non_empty=100, xlsx_non_empty=99,...ysical_lines=101, xlsx_declared_rows=100, mismatches=['xlsx rows 99 != api count 100', 'csv rows 100 != xlsx rows 99']).ok
+
+tests\test_ac1_row_counts.py:45: AssertionError
+____________ test_row_count_matches_statistics_per_object[contact] ____________
+
+client = <httpx.Client object at 0x000001917E440150>
+admin_headers = {'Authorization': 'Bearer admin@member-space.test'}
+full_export = ExportRun(job_id='64604dc5-7ed2-4ff4-8746-1e2bc1022109', export_id='exp-1e481a00b81c', scope='all', operator='admin@me...T12:02:00Z']], physical_lines=400, declared_dimension=(400, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+object_name = 'contact'
+
+    @pytest.mark.parametrize("object_name", OBJECTS)
+    def test_row_count_matches_statistics_per_object(client, admin_headers, full_export, object_name):
+        statistics = client.get(
+            "/api/v1/export/statistics?scope=all", headers=admin_headers
+        )
+        assert statistics.status_code == 200, statistics.text
+        body = statistics.json()
+        assert body["filter"] == "deleted_at IS NULL"
+        api_count = body["counts"][object_name]
+    
+        report = reconcile(
+            object_name,
+            api_count,
+            full_export.csv_table(object_name),
+            full_export.xlsx_table(object_name),
+        )
+>       assert report.ok, chr(10).join([report.line()] + report.mismatches)
+E       AssertionError: contact      api= 298 csv= 298 xlsx= 297 csv_nonempty= 298 xlsx_nonempty= 297 csv_physical= 299 xlsx_dimension= 298 FAIL
+E         xlsx rows 297 != api count 298
+E         csv rows 298 != xlsx rows 297
+E       assert False
+E        +  where False = RowCountReport(object_name='contact', api_count=298, csv_rows=298, xlsx_rows=297, csv_non_empty=298, xlsx_non_empty=29...ical_lines=299, xlsx_declared_rows=298, mismatches=['xlsx rows 297 != api count 298', 'csv rows 298 != xlsx rows 297']).ok
+
+tests\test_ac1_row_counts.py:45: AssertionError
+______________ test_row_count_matches_statistics_per_object[tag] ______________
+
+client = <httpx.Client object at 0x000001917E440150>
+admin_headers = {'Authorization': 'Bearer admin@member-space.test'}
+full_export = ExportRun(job_id='64604dc5-7ed2-4ff4-8746-1e2bc1022109', export_id='exp-1e481a00b81c', scope='all', operator='admin@me...T12:02:00Z']], physical_lines=400, declared_dimension=(400, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+object_name = 'tag'
+
+    @pytest.mark.parametrize("object_name", OBJECTS)
+    def test_row_count_matches_statistics_per_object(client, admin_headers, full_export, object_name):
+        statistics = client.get(
+            "/api/v1/export/statistics?scope=all", headers=admin_headers
+        )
+        assert statistics.status_code == 200, statistics.text
+        body = statistics.json()
+        assert body["filter"] == "deleted_at IS NULL"
+        api_count = body["counts"][object_name]
+    
+        report = reconcile(
+            object_name,
+            api_count,
+            full_export.csv_table(object_name),
+            full_export.xlsx_table(object_name),
+        )
+>       assert report.ok, chr(10).join([report.line()] + report.mismatches)
+E       AssertionError: tag          api=  12 csv=  12 xlsx=  11 csv_nonempty=  12 xlsx_nonempty=  11 csv_physical=  13 xlsx_dimension=  12 FAIL
+E         xlsx rows 11 != api count 12
+E         csv rows 12 != xlsx rows 11
+E       assert False
+E        +  where False = RowCountReport(object_name='tag', api_count=12, csv_rows=12, xlsx_rows=11, csv_non_empty=12, xlsx_non_empty=11, csv_physical_lines=13, xlsx_declared_rows=12, mismatches=['xlsx rows 11 != api count 12', 'csv rows 12 != xlsx rows 11']).ok
+
+tests\test_ac1_row_counts.py:45: AssertionError
+__________ test_row_count_matches_statistics_per_object[interaction] __________
+
+client = <httpx.Client object at 0x000001917E440150>
+admin_headers = {'Authorization': 'Bearer admin@member-space.test'}
+full_export = ExportRun(job_id='64604dc5-7ed2-4ff4-8746-1e2bc1022109', export_id='exp-1e481a00b81c', scope='all', operator='admin@me...T12:02:00Z']], physical_lines=400, declared_dimension=(400, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+object_name = 'interaction'
+
+    @pytest.mark.parametrize("object_name", OBJECTS)
+    def test_row_count_matches_statistics_per_object(client, admin_headers, full_export, object_name):
+        statistics = client.get(
+            "/api/v1/export/statistics?scope=all", headers=admin_headers
+        )
+        assert statistics.status_code == 200, statistics.text
+        body = statistics.json()
+        assert body["filter"] == "deleted_at IS NULL"
+        api_count = body["counts"][object_name]
+    
+        report = reconcile(
+            object_name,
+            api_count,
+            full_export.csv_table(object_name),
+            full_export.xlsx_table(object_name),
+        )
+>       assert report.ok, chr(10).join([report.line()] + report.mismatches)
+E       AssertionError: interaction  api= 400 csv= 400 xlsx= 399 csv_nonempty= 400 xlsx_nonempty= 399 csv_physical= 801 xlsx_dimension= 400 FAIL
+E         xlsx rows 399 != api count 400
+E         csv rows 400 != xlsx rows 399
+E       assert False
+E        +  where False = RowCountReport(object_name='interaction', api_count=400, csv_rows=400, xlsx_rows=399, csv_non_empty=400, xlsx_non_empt...ical_lines=801, xlsx_declared_rows=400, mismatches=['xlsx rows 399 != api count 400', 'csv rows 400 != xlsx rows 399']).ok
+
+tests\test_ac1_row_counts.py:45: AssertionError
+__________________ test_csv_and_xlsx_agree_record_by_record ___________________
+
+full_export = ExportRun(job_id='64604dc5-7ed2-4ff4-8746-1e2bc1022109', export_id='exp-1e481a00b81c', scope='all', operator='admin@me...T12:02:00Z']], physical_lines=400, declared_dimension=(400, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+
+    def test_csv_and_xlsx_agree_record_by_record(full_export):
+        """Not just the same length: the same content, row by row and column by column."""
+        for object_name in OBJECTS:
+            csv_table = full_export.csv_table(object_name)
+            xlsx_table = full_export.xlsx_table(object_name)
+            assert csv_table.header == xlsx_table.header
+>           assert csv_table.row_count == xlsx_table.row_count
+E           AssertionError: assert 100 == 99
+E            +  where 100 = Table(path=WindowsPath('E:/Temp/artifact-fac6o6c1/company.csv'), fmt='csv', header=['id', 'name', 'unified_social_cred...12:05:00Z']], physical_lines=101, declared_dimension=None, bom_present=True, bom_trap_header_cell='\ufeffid', notes=[]).row_count
+E            +  and   99 = Table(path=WindowsPath('E:/Temp/artifact-cp_u3iyd/company.xlsx'), fmt='xlsx', header=['id', 'name', 'unified_social_cr...6T11:05:00Z']], physical_lines=100, declared_dimension=(100, 10), bom_present=False, bom_trap_header_cell='', notes=[]).row_count
+
+tests\test_ac1_row_counts.py:64: AssertionError
+_______________ test_manager_phones_masked_in_middle_four[xlsx] _______________
+
+manager_export = ExportRun(job_id='2ded9541-cbf1-4734-8235-58a374f12ce5', export_id='exp-6e1fe505985b', scope='contact', operator='mana...12:02:00Z']], physical_lines=298, declared_dimension=(298, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+baseline = {'companies': [Company(id='00000000-0000-0000-0000-0000000003e8', org_id='11111111-1111-4111-8111-111111111111', site_...术总监', phone='13800130125', email='contact0126@example.test', wechat='wx_demo_0126', is_primary=False, remark='')], ...}
+fmt = 'xlsx'
+
+    @pytest.mark.parametrize("fmt", ["csv", "xlsx"])
+    def test_manager_phones_masked_in_middle_four(manager_export, baseline, fmt):
+        table = manager_export.table("contact", fmt)
+        originals = {c.id: c.phone for c in baseline["contacts"]}
+        pairs = [(row["phone"], originals[row["id"]]) for row in table.as_dicts()]
+        result = audit_masking(pairs)
+>       assert result.total == 298
+E       assert 297 == 298
+E        +  where 297 = MaskCheck(total=297, masked_ok=297, failures=[]).total
+
+tests\test_ac3_masking_soft_delete.py:40: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_ac1_row_counts.py::test_row_count_matches_statistics_per_object[company]
+FAILED tests/test_ac1_row_counts.py::test_row_count_matches_statistics_per_object[contact]
+FAILED tests/test_ac1_row_counts.py::test_row_count_matches_statistics_per_object[tag]
+FAILED tests/test_ac1_row_counts.py::test_row_count_matches_statistics_per_object[interaction]
+FAILED tests/test_ac1_row_counts.py::test_csv_and_xlsx_agree_record_by_record
+FAILED tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[xlsx]
+6 failed, 44 passed in 1.24s

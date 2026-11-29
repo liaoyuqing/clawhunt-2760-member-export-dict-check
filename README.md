@@ -1,0 +1,153 @@
+# 会员空间平台 · 会员数据全量导出与数据字典表头核对（闭环一回归工程）
+
+面向「管理员全量导出 4 个对象 → 轮询任务 → 下载 → 会员经理导出联系人」这条闭环的端到端回归测试工程。
+框架：pytest + httpx；文件解析：openpyxl + csv。**全部数据为虚构样例，不含任何真实企业或个人信息。**
+
+## 1 依赖与运行环境
+
+| 项 | 版本 | 说明 |
+| --- | --- | --- |
+| Python | 3.11.9（实测） | 3.11+ 均可，用到 X 类型的可选标注与 dataclass 默认值 |
+| fastapi | 0.115.6 | 被测试服务的框架，同时提供 ASGI 应用 |
+| httpx | 0.28.1 | 测试客户端；0.28 的 ASGITransport 只有异步版，本项目自带同步适配器 |
+| openpyxl | 3.1.5 | 读写 xlsx |
+| pytest | 8.3.4 | 用例执行 |
+| uvicorn | 0.32.1 | 仅用于手工起服务观察，跑测试不需要 |
+
+安装与运行（在本文件所在目录执行）：
+
+```bash
+python -m pip install -r requirements.txt
+python -m pytest -q
+```
+
+预期输出（实测，见 `logs/pytest-clean.log`，末尾汇总行为）：
+
+```
+50 passed in 0.78s
+```
+
+每次运行耗时不同，判定标准是汇总行里的 `50 passed` 与退出码 0；本仓库 `logs/exit-codes.log` 记录了本次交付时的真实退出码。
+
+再生成运行报告与全部证据：
+
+```bash
+python scripts/build_report.py
+python scripts/run_matrix.py
+```
+
+`build_report.py` 跑真实导出流程并写 `reports/run-report.md`、`logs/ac-evidence.json`、`docs/checks/ac-states.log`；
+`run_matrix.py` 跑干净用例并逐个注入 10 个产品缺陷，写 `logs/mutation-*.log` 与 `logs/mutation-matrix.json`。
+两个脚本都以退出码 0 表示通过（`run_matrix.py` 还要求没有任何缺陷存活）。
+
+可选：手工起服务观察接口（端口用环境变量或命令行参数指定，不写死在代码里）
+
+```bash
+python -m uvicorn app.main:app --port <自定义端口>
+```
+
+## 2 目录结构
+
+```
+app/            被测试的导出服务（FastAPI）：路由、导出作业、脱敏、审计
+  main.py       /admin/export 等接口与角色校验
+  service.py    导出作业、CSV/xlsx 写出、脱敏、审计写入
+  store.py      基线场景（100 企业 / 300 联系人 / 12 标签 / 400 互动）
+exportkit/      导出比对工具函数（本次交付物之一）
+  files.py      解析 CSV/xlsx，BOM 与物理行陷阱显式建模
+  rows.py       行数三方对账（接口统计 / CSV / xlsx）
+  headers.py    表头双向比对：missing / extra / 顺序 / 重复列
+  mask.py       手机号三段式脱敏校验
+  audit.py      审计记录逐字段核对
+fixtures/       data_dictionary_v1.json（数据字典 v1.0）
+tests/          50 条用例，按 AC 分 4 个文件
+mutations/      缺陷注入插件，仅用于证明用例会变红
+scripts/        build_report.py / run_matrix.py
+logs/           真实 stdout、退出码、变异矩阵、AC 证据 JSON
+docs/checks/    机器可读的 AC 状态日志与表头差异演示
+reports/        run-report.md（运行报告，本次交付物之一）
+```
+
+## 3 用例与验收项的对应
+
+| AC | 文件 | 用例数 | 断言要点 |
+| --- | --- | --- | --- |
+| AC1 4 个文件行数与接口统计逐一相等 | `tests/test_ac1_row_counts.py` | 11 | 每对象三方对账（接口统计 / CSV / xlsx）；CSV 与 xlsx 逐行逐列一致；作业汇总行数取自真实字节；解析自检；两个反向对照证明 BOM 与引号内换行确实存在于本数据集 |
+| AC2 表头与字典比对无差异，差异时输出缺失与多余字段 | `tests/test_ac2_dictionary.py` | 18 | 8 个文件逐一比对字典；顺序敏感；missing / extra / order_mismatch / duplicate_columns 四类差异各自有用例；断言异常信息里带具体字段名 |
+| AC3 非管理员手机号脱敏、软删除不出现 | `tests/test_ac3_masking_soft_delete.py` | 12 | 中间 4 位（第 4–7 位）为星号且前 3 位与后 4 位与原值一致；管理员导出不脱敏；两角色导出仅 phone 列不同；软删除的 2 条在全部 8 个文件中按 id/手机/邮箱/微信/姓名都检索不到；越权导出返回 403 |
+| AC4 两次导出对应 2 条审计记录 | `tests/test_ac4_audit.py` | 9 | 恰 2 条；每条的操作人/角色/范围/文件行数与该次真实产物一致；时间戳晚于请求；通过审计接口读取而非查库；同一导出不重复写 |
+
+四类合计 50 条（11 + 18 + 12 + 9），每条都带 `ac1`/`ac2`/`ac3`/`ac4` 标记，可按 `-m ac3` 单独执行。
+
+## 4 三个容易假通过的点，以及本工程怎么处理
+
+**① BOM。** CSV 按要求带 UTF-8 BOM。用 `encoding="utf-8"` 读，BOM 会粘在第一列表头上变成 `\ufeffid`，此时表头比对必然失败，而很多人会误判成字典有问题。
+`exportkit/files.py` 用 `utf-8-sig` 解码，同时保留「朴素读法会得到什么」的观测值（`bom_trap_header_cell`），并由 `test_reverse_control_bom_is_actually_present` 断言这个陷阱在本数据集里真实存在。
+
+**② 行数不是物理行数。** 每条互动记录的 `summary` 含一个换行，`interaction.csv` 因此有 801 个物理行、400 条记录。按 `\n` 切会得到约两倍的行数。
+`test_reverse_control_naive_line_count_is_wrong` 实测 801 = 400 记录 + 400 内嵌换行 + 1 行表头，把陷阱量出来而不是假设它有。
+
+**③ xlsx 的 `max_row` 会虚高。** 有格式化的空行时 `max_row` 大于实际数据行。解析一律按 `iter_rows` 过滤全 None 行，`max_row` 只作为观测值记录在报告里。
+
+同理，脱敏只断言「含星号」会漏掉三种错误实现（整串替换成 `***`、隐藏了错误的位置、前后段被一并改动）。`exportkit/mask.py` 同时断言长度、中间 4 位、前缀、后缀与星号个数，
+`test_reverse_control_weak_assertion_would_pass_a_broken_mask` 用 4 种错误实现反向验证这套断言不是空的。
+
+## 5 出厂前的反向对照：注入缺陷必须让用例变红
+
+全绿只证明「没崩」，不证明「能抓」。`mutations/apply.py` 以 pytest 插件形式注入 10 个产品缺陷，`scripts/run_matrix.py` 逐个跑一遍，结果（见 `logs/mutation-matrix.log`）：
+
+```
+no_soft_delete_filter        7 tests fail
+mask_wrong_window            3 tests fail
+mask_collapsed               3 tests fail
+mask_applied_to_admin        2 tests fail
+csv_without_bom              1 test fails
+xlsx_drops_last_row          6 tests fail
+contact_column_reordered     3 tests fail
+internal_column_exported     3 tests fail
+audit_duplicate_write        6 tests fail
+audit_planned_row_count      4 tests fail
+```
+
+10/10 全部被抓，存活 0。每个缺陷对应的失败用例清单在 `logs/mutation-matrix.json`。
+
+## 6 依赖桩与对接点
+
+本单依赖的 S2-CRM / S2-IAM / S2-AUDIT 未就绪，按工单约定先用桩，对接点如下（替换时只需动这些位置，用例不用改）：
+
+| 依赖 | 桩位置 | 真实对接点 |
+| --- | --- | --- |
+| S2-CRM（CRM 核心对象） | `app/store.py` 的 `build_baseline()`，内存里的 dataclass 列表 | 换成 SQLAlchemy 2 会话查询；`deleted_at IS NULL` 过滤与字段名保持不变 |
+| S2-IAM（身份、角色与数据范围） | `app/main.py` 的 `current_account()`，把 Bearer 令牌当作账号键 | 换成真实令牌校验；`org_admin` / `member_manager` / `viewer` 三个角色名与 `/api/v1/iam/me` 响应结构保持不变 |
+| S2-AUDIT（审计日志） | `app/service.py` 的 `_write_audit()` 与 `GET /api/v1/audit/logs` | 换成审计服务写入与查询；记录字段 `operator / operator_role / scope / objects / file_rows / row_count / export_id / status / created_at` 是断言依赖的契约 |
+
+导出口本身的契约（`POST /admin/export`、`GET /admin/export/{job_id}`、`GET /admin/export/{job_id}/files/{filename}`、`GET /api/v1/export/statistics`）也在这三个桩之上保持不变；
+真实服务接入后，只要接口形状与字段名一致，`tests/` 与 `exportkit/` 不需要改动。
+
+## 7 统计口径（重要）
+
+`GET /api/v1/export/statistics` **同样遵守 `deleted_at IS NULL`**，联系人返回 298 而不是 300。
+这与 AC1「行数与接口统计逐一相等」是一致的：若统计接口按 `count(*)` 全表算，会天然多出 2 条，那不是用例的问题而是口径没对齐。
+`app/service.py` 另留 `raw_table_counts()` 只供报告展示这个差值（300 - 298 = 2），不接任何导出路径。
+
+## 8 证据清单
+
+| 文件 | 内容 |
+| --- | --- |
+| `logs/pytest-clean.log` | 干净环境 `python -m pytest -q` 的完整 stdout，含汇总行 |
+| `logs/exit-codes.log` | 命令与退出码 |
+| `logs/verdict.log` | 用例数、变异数与存活数、总结论 |
+| `logs/mutation-matrix.json` | 10 个注入缺陷的退出码与失败用例清单 |
+| `logs/mutation-*.log` | 每个缺陷的完整 pytest 输出 |
+| `logs/ac-evidence.json` | 逐项 AC 的期望值、实测值与原始计数 |
+| `docs/checks/ac-states.log` | 31 项状态表（AC / 检查项 / 期望 / 实测 / 结果 / 证据） |
+| `docs/checks/header-diff-demo.log` | 四类表头差异的真实输出文本 |
+| `reports/run-report.md` | 运行报告：行数、表头、脱敏、审计四张表 |
+
+## 9 已知限制
+
+1. 被测试服务是本仓库内的参考实现（`app/`），不是客户线上服务。它按工单描述的接口与字段形状实现，用于让用例可端到端执行；真实服务接入后需按第 6 节替换桩，用例与工具函数可复用。
+2. 导出任务用线程 + 内存作业表模拟异步，没有覆盖多实例、任务中断、断点续传等分布式场景。
+3. 审计记录只覆盖成功导出。失败导出是否留痕工单未要求，属设计建议，未作为验收项，也未写进断言。
+4. 手机号脱敏规则针对 11 位大陆号码（第 4–7 位）。非 11 位值原样返回，未定义脱敏行为，未纳入断言。
+5. 数据量为 100 企业 / 300 联系人 / 400 互动的基线场景，未做大数据量性能测试。

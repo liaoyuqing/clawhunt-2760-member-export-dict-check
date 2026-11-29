@@ -1,0 +1,76 @@
+generated_at: 2026-11-29T04:49:08Z
+python: 3.11.9
+platform: Windows 10
+command: python -m pytest -q
+.............F...F..F.............................                       [100%]
+================================== FAILURES ===================================
+_________________ test_header_matches_dictionary[csv-contact] _________________
+
+full_export = ExportRun(job_id='80d99e2f-00ed-4206-baf1-a81ba1a9e0d3', export_id='exp-71adf2e65893', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+dictionary = {'dictionary_version': '1.0', 'frozen_at': '2026-11-02', 'notes': ['field names are compared verbatim: no case folding...ect carries the platform audit columns id / created_at / updated_at'], 'object_version': 'member-space-export-v1', ...}
+object_name = 'contact', fmt = 'csv'
+
+    @pytest.mark.parametrize("object_name", OBJECTS)
+    @pytest.mark.parametrize("fmt", ["csv", "xlsx"])
+    def test_header_matches_dictionary(full_export, dictionary, object_name, fmt):
+        expected = list(dictionary["objects"][object_name]["fields"])
+        actual = full_export.table(object_name, fmt).header
+        diff = compare_headers(object_name, fmt, expected, actual)
+>       assert diff.ok, diff.summary()
+E       AssertionError: contact.csv header vs dictionary v1.0
+E           expected (10): id, company_id, name, title, phone, email, wechat, is_primary, created_at, updated_at
+E           actual   (11): id, company_id, name, title, phone, email, wechat, is_primary, created_at, updated_at, deleted_at
+E           missing (0): -
+E           extra   (1): deleted_at
+E           order_mismatch (0): -
+E           duplicate_columns (0): -
+E       assert False
+E        +  where False = HeaderDiff(object_name='contact', fmt='csv', expected=['id', 'company_id', 'name', 'title', 'phone', 'email', 'wechat'..., 'created_at', 'updated_at', 'deleted_at'], missing=[], extra=['deleted_at'], order_mismatch=[], duplicate_columns=[]).ok
+
+tests\test_ac2_dictionary.py:38: AssertionError
+________________ test_header_matches_dictionary[xlsx-contact] _________________
+
+full_export = ExportRun(job_id='80d99e2f-00ed-4206-baf1-a81ba1a9e0d3', export_id='exp-71adf2e65893', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+dictionary = {'dictionary_version': '1.0', 'frozen_at': '2026-11-02', 'notes': ['field names are compared verbatim: no case folding...ect carries the platform audit columns id / created_at / updated_at'], 'object_version': 'member-space-export-v1', ...}
+object_name = 'contact', fmt = 'xlsx'
+
+    @pytest.mark.parametrize("object_name", OBJECTS)
+    @pytest.mark.parametrize("fmt", ["csv", "xlsx"])
+    def test_header_matches_dictionary(full_export, dictionary, object_name, fmt):
+        expected = list(dictionary["objects"][object_name]["fields"])
+        actual = full_export.table(object_name, fmt).header
+        diff = compare_headers(object_name, fmt, expected, actual)
+>       assert diff.ok, diff.summary()
+E       AssertionError: contact.xlsx header vs dictionary v1.0
+E           expected (10): id, company_id, name, title, phone, email, wechat, is_primary, created_at, updated_at
+E           actual   (11): id, company_id, name, title, phone, email, wechat, is_primary, created_at, updated_at, deleted_at
+E           missing (0): -
+E           extra   (1): deleted_at
+E           order_mismatch (0): -
+E           duplicate_columns (0): -
+E       assert False
+E        +  where False = HeaderDiff(object_name='contact', fmt='xlsx', expected=['id', 'company_id', 'name', 'title', 'phone', 'email', 'wechat..., 'created_at', 'updated_at', 'deleted_at'], missing=[], extra=['deleted_at'], order_mismatch=[], duplicate_columns=[]).ok
+
+tests\test_ac2_dictionary.py:38: AssertionError
+________________ test_header_order_matches_dictionary_exactly _________________
+
+full_export = ExportRun(job_id='80d99e2f-00ed-4206-baf1-a81ba1a9e0d3', export_id='exp-71adf2e65893', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+dictionary = {'dictionary_version': '1.0', 'frozen_at': '2026-11-02', 'notes': ['field names are compared verbatim: no case folding...ect carries the platform audit columns id / created_at / updated_at'], 'object_version': 'member-space-export-v1', ...}
+
+    def test_header_order_matches_dictionary_exactly(full_export, dictionary):
+        """Field set equality is not enough: downstream readers address by position."""
+        for object_name in OBJECTS:
+            expected = list(dictionary["objects"][object_name]["fields"])
+>           assert full_export.csv_table(object_name).header == expected, object_name
+E           AssertionError: contact
+E           assert ['id', 'compa... 'email', ...] == ['id', 'compa... 'email', ...]
+E             
+E             Left contains one more item: 'deleted_at'
+E             Use -v to get more diff
+
+tests\test_ac2_dictionary.py:49: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_ac2_dictionary.py::test_header_matches_dictionary[csv-contact]
+FAILED tests/test_ac2_dictionary.py::test_header_matches_dictionary[xlsx-contact]
+FAILED tests/test_ac2_dictionary.py::test_header_order_matches_dictionary_exactly
+3 failed, 47 passed in 1.19s

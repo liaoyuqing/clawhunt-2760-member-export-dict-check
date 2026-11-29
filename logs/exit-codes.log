@@ -1,0 +1,2 @@
+run                          exit summary
+pytest -q (clean baseline)   0 50 passed in 0.78s

@@ -1,0 +1,149 @@
+generated_at: 2026-11-29T04:49:08Z
+python: 3.11.9
+platform: Windows 10
+command: python -m pytest -q
+.......F......................FF...FFF......F.....                       [100%]
+================================== FAILURES ===================================
+_______________ test_expected_volumes_for_the_baseline_scenario _______________
+
+full_export = ExportRun(job_id='2b0943e2-192c-4984-a876-dc6af3139fcd', export_id='exp-6cba0ee4d819', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+baseline = {'companies': [Company(id='00000000-0000-0000-0000-0000000003e8', org_id='11111111-1111-4111-8111-111111111111', site_...术总监', phone='13800130125', email='contact0126@example.test', wechat='wx_demo_0126', is_primary=False, remark='')], ...}
+
+    def test_expected_volumes_for_the_baseline_scenario(full_export, baseline):
+        counts = full_export.row_counts_from_files()
+        assert counts["company"] == len(baseline["companies"])
+        assert counts["tag"] == len(baseline["tags"])
+        assert counts["interaction"] == len(baseline["interactions"])
+        # Contacts is the interesting one: the table holds 300 rows, the export 298.
+>       assert counts["contact"] == len(baseline["contacts"]) - len(
+            baseline["soft_deleted_contacts"]
+        )
+E       AssertionError: assert 300 == (300 - 2)
+E        +  where 300 = len([Contact(id='00000000-0000-0000-0000-0000000186a0', org_id='11111111-1111-4111-8111-111111111111', site_id='22222222-2...技术总监', phone='13800130005', email='contact0006@example.test', wechat='wx_demo_0006', is_primary=False, remark=''), ...])
+E        +  and   2 = len([Contact(id='00000000-0000-0000-0000-0000000186a7', org_id='11111111-1111-4111-8111-111111111111', site_id='22222222-2...tle='技术总监', phone='13800130125', email='contact0126@example.test', wechat='wx_demo_0126', is_primary=False, remark='')])
+
+tests\test_ac1_row_counts.py:77: AssertionError
+_______________ test_manager_phones_masked_in_middle_four[csv] ________________
+
+manager_export = ExportRun(job_id='92d008fc-0853-467c-bb03-ed3a5e8af550', export_id='exp-5ecdd64f42f7', scope='contact', operator='mana...12:03:00Z']], physical_lines=301, declared_dimension=(301, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+baseline = {'companies': [Company(id='00000000-0000-0000-0000-0000000003e8', org_id='11111111-1111-4111-8111-111111111111', site_...术总监', phone='13800130125', email='contact0126@example.test', wechat='wx_demo_0126', is_primary=False, remark='')], ...}
+fmt = 'csv'
+
+    @pytest.mark.parametrize("fmt", ["csv", "xlsx"])
+    def test_manager_phones_masked_in_middle_four(manager_export, baseline, fmt):
+        table = manager_export.table("contact", fmt)
+        originals = {c.id: c.phone for c in baseline["contacts"]}
+        pairs = [(row["phone"], originals[row["id"]]) for row in table.as_dicts()]
+        result = audit_masking(pairs)
+>       assert result.total == 298
+E       assert 300 == 298
+E        +  where 300 = MaskCheck(total=300, masked_ok=300, failures=[]).total
+
+tests\test_ac3_masking_soft_delete.py:40: AssertionError
+_______________ test_manager_phones_masked_in_middle_four[xlsx] _______________
+
+manager_export = ExportRun(job_id='92d008fc-0853-467c-bb03-ed3a5e8af550', export_id='exp-5ecdd64f42f7', scope='contact', operator='mana...12:03:00Z']], physical_lines=301, declared_dimension=(301, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+baseline = {'companies': [Company(id='00000000-0000-0000-0000-0000000003e8', org_id='11111111-1111-4111-8111-111111111111', site_...术总监', phone='13800130125', email='contact0126@example.test', wechat='wx_demo_0126', is_primary=False, remark='')], ...}
+fmt = 'xlsx'
+
+    @pytest.mark.parametrize("fmt", ["csv", "xlsx"])
+    def test_manager_phones_masked_in_middle_four(manager_export, baseline, fmt):
+        table = manager_export.table("contact", fmt)
+        originals = {c.id: c.phone for c in baseline["contacts"]}
+        pairs = [(row["phone"], originals[row["id"]]) for row in table.as_dicts()]
+        result = audit_masking(pairs)
+>       assert result.total == 298
+E       assert 300 == 298
+E        +  where 300 = MaskCheck(total=300, masked_ok=300, failures=[]).total
+
+tests\test_ac3_masking_soft_delete.py:40: AssertionError
+_____________ test_soft_deleted_contacts_absent_from_contact_file _____________
+
+full_export = ExportRun(job_id='2b0943e2-192c-4984-a876-dc6af3139fcd', export_id='exp-6cba0ee4d819', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+manager_export = ExportRun(job_id='92d008fc-0853-467c-bb03-ed3a5e8af550', export_id='exp-5ecdd64f42f7', scope='contact', operator='mana...12:03:00Z']], physical_lines=301, declared_dimension=(301, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+baseline = {'companies': [Company(id='00000000-0000-0000-0000-0000000003e8', org_id='11111111-1111-4111-8111-111111111111', site_...术总监', phone='13800130125', email='contact0126@example.test', wechat='wx_demo_0126', is_primary=False, remark='')], ...}
+
+    def test_soft_deleted_contacts_absent_from_contact_file(full_export, manager_export, baseline):
+        deleted_ids = {c.id for c in baseline["soft_deleted_contacts"]}
+        assert len(deleted_ids) == 2
+        for run in (full_export, manager_export):
+            for fmt in ("csv", "xlsx"):
+                ids = {row["id"] for row in run.table("contact", fmt).as_dicts()}
+>               assert not (ids & deleted_ids), (run.scope, fmt, ids & deleted_ids)
+E               AssertionError: ('all', 'csv', {'00000000-0000-0000-0000-0000000186a7', '00000000-0000-0000-0000-00000001871d'})
+E               assert not ({'00000000-0000-0000-0000-0000000186a0', '00000000-0000-0000-0000-0000000186a1', '00000000-0000-0000-0000-0000000186a2...0000-0000-0000-0000-0000000186a3', '00000000-0000-0000-0000-0000000186a4', '00000000-0000-0000-0000-0000000186a5', ...} & {'00000000-0000-0000-0000-0000000186a7', '00000000-0000-0000-0000-00000001871d'})
+
+tests\test_ac3_masking_soft_delete.py:90: AssertionError
+______________ test_soft_deleted_contacts_absent_from_every_file ______________
+
+full_export = ExportRun(job_id='2b0943e2-192c-4984-a876-dc6af3139fcd', export_id='exp-6cba0ee4d819', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+baseline = {'companies': [Company(id='00000000-0000-0000-0000-0000000003e8', org_id='11111111-1111-4111-8111-111111111111', site_...术总监', phone='13800130125', email='contact0126@example.test', wechat='wx_demo_0126', is_primary=False, remark='')], ...}
+
+    def test_soft_deleted_contacts_absent_from_every_file(full_export, baseline):
+        """A telephone number in an interaction summary is a leak with no id in it."""
+        deleted = baseline["soft_deleted_contacts"]
+        for contact in deleted:
+            for needle in (contact.id, contact.phone, contact.email, contact.wechat, contact.name):
+                for (object_name, fmt), table in sorted(full_export.parsed.items()):
+>                   assert needle not in table.all_cell_text(), (
+                        "%s %r leaked into %s.%s" % (contact.id[:8], needle, object_name, fmt)
+                    )
+E                   AssertionError: 00000000 '00000000-0000-0000-0000-0000000186a7' leaked into contact.csv
+E                   assert '00000000-00...0000000186a7' not in 'id|company_...06T12:03:00Z'
+E                     
+E                     '00000000-0000-0000-0000-0000000186a7' is contained here:
+E                       11:01:00Z
+E                       00000000-0000-0000-0000-0000000186a7|00000000-0000-0000-0000-0000000003ea|示例联系人0008|采购负责人|13800130007|contact0008@example.test|wx_demo_0008|false|2026-11-02T11:01:00Z|2026-11-06T03:00:00Z
+E                     ? ++++++++++++++++++++++++++++++++++++
+E                       00000000-0000-0000-0000-0000000186a8|00000000-0000-0000-0000-0000000003ea|示例联系人0009|技术总监|13800130008|contact0009@example.test|wx_demo_0009|false|2026-11-02T11:02:00Z|2026-11-02T11:03:00Z
+E                       00000000-0000-0000-0000-0000000186a9|00000000-0000-0000-0000-0000000003eb|示例联系人0010|总经理|138...
+E                     
+E                     ...Full output truncated (291 lines hidden), use '-vv' to show
+
+tests\test_ac3_masking_soft_delete.py:99: AssertionError
+________________ test_contact_count_is_two_short_of_the_table _________________
+
+full_export = ExportRun(job_id='2b0943e2-192c-4984-a876-dc6af3139fcd', export_id='exp-6cba0ee4d819', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+baseline = {'companies': [Company(id='00000000-0000-0000-0000-0000000003e8', org_id='11111111-1111-4111-8111-111111111111', site_...术总监', phone='13800130125', email='contact0126@example.test', wechat='wx_demo_0126', is_primary=False, remark='')], ...}
+
+    def test_contact_count_is_two_short_of_the_table(full_export, baseline):
+        """The 2 deleted rows are the only difference between the table and the export."""
+        table_rows = len(baseline["contacts"])
+        exported = full_export.csv_table("contact").row_count
+        assert table_rows == 300
+>       assert table_rows - exported == 2
+E       assert (300 - 300) == 2
+
+tests\test_ac3_masking_soft_delete.py:109: AssertionError
+____________________ test_two_records_are_distinguishable _____________________
+
+full_export = ExportRun(job_id='2b0943e2-192c-4984-a876-dc6af3139fcd', export_id='exp-6cba0ee4d819', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+manager_export = ExportRun(job_id='92d008fc-0853-467c-bb03-ed3a5e8af550', export_id='exp-5ecdd64f42f7', scope='contact', operator='mana...12:03:00Z']], physical_lines=301, declared_dimension=(301, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+audit_records = [{'action': 'export', 'created_at': '2026-11-29T04:49:13.213563Z', 'export_id': 'exp-6cba0ee4d819', 'file_rows': {'com...rt', 'created_at': '2026-11-29T04:49:13.964142Z', 'export_id': 'exp-5ecdd64f42f7', 'file_rows': {'contact': 300}, ...}]
+
+    def test_two_records_are_distinguishable(full_export, manager_export, audit_records):
+        check = check_two_exports(audit_records, full_export.export_id, manager_export.export_id)
+        assert check.ok, chr(10).join(check.problems)
+        by_export = {r["export_id"]: r for r in audit_records}
+        admin_record = by_export[full_export.export_id]
+        manager_record = by_export[manager_export.export_id]
+        assert admin_record["operator"] == "admin@member-space.test"
+        assert manager_record["operator"] == "manager@member-space.test"
+        assert admin_record["operator_role"] == "org_admin"
+        assert manager_record["operator_role"] == "member_manager"
+        assert admin_record["scope"] == "all"
+        assert manager_record["scope"] == "contact"
+        assert admin_record["row_count"] == sum(full_export.row_counts_from_files().values())
+>       assert manager_record["row_count"] == 298
+E       assert 300 == 298
+
+tests\test_ac4_audit.py:64: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_ac1_row_counts.py::test_expected_volumes_for_the_baseline_scenario
+FAILED tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[csv]
+FAILED tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[xlsx]
+FAILED tests/test_ac3_masking_soft_delete.py::test_soft_deleted_contacts_absent_from_contact_file
+FAILED tests/test_ac3_masking_soft_delete.py::test_soft_deleted_contacts_absent_from_every_file
+FAILED tests/test_ac3_masking_soft_delete.py::test_contact_count_is_two_short_of_the_table
+FAILED tests/test_ac4_audit.py::test_two_records_are_distinguishable - assert...
+7 failed, 43 passed in 1.35s

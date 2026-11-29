@@ -1,0 +1,37 @@
+AC   CHECK                                      EXPECTED           ACTUAL             RESULT EVIDENCE
+-----------------------------------------------------------------------------------------------------
+AC1  company.csv rows                           100                100                PASS   logs/ac-evidence.json
+AC1  company.xlsx rows                          100                100                PASS   logs/ac-evidence.json
+AC1  company csv vs xlsx identical              true               true               PASS   logs/ac-evidence.json
+AC1  contact.csv rows                           298                298                PASS   logs/ac-evidence.json
+AC1  contact.xlsx rows                          298                298                PASS   logs/ac-evidence.json
+AC1  contact csv vs xlsx identical              true               true               PASS   logs/ac-evidence.json
+AC1  tag.csv rows                               12                 12                 PASS   logs/ac-evidence.json
+AC1  tag.xlsx rows                              12                 12                 PASS   logs/ac-evidence.json
+AC1  tag csv vs xlsx identical                  true               true               PASS   logs/ac-evidence.json
+AC1  interaction.csv rows                       400                400                PASS   logs/ac-evidence.json
+AC1  interaction.xlsx rows                      400                400                PASS   logs/ac-evidence.json
+AC1  interaction csv vs xlsx identical          true               true               PASS   logs/ac-evidence.json
+AC1  contact raw table count minus live count   2                  2                  PASS   logs/ac-evidence.json
+AC2  company.csv header vs dictionary           no diff            no diff            PASS   logs/ac-evidence.json
+AC2  company.xlsx header vs dictionary          no diff            no diff            PASS   logs/ac-evidence.json
+AC2  contact.csv header vs dictionary           no diff            no diff            PASS   logs/ac-evidence.json
+AC2  contact.xlsx header vs dictionary          no diff            no diff            PASS   logs/ac-evidence.json
+AC2  tag.csv header vs dictionary               no diff            no diff            PASS   logs/ac-evidence.json
+AC2  tag.xlsx header vs dictionary              no diff            no diff            PASS   logs/ac-evidence.json
+AC2  interaction.csv header vs dictionary       no diff            no diff            PASS   logs/ac-evidence.json
+AC2  interaction.xlsx header vs dictionary      no diff            no diff            PASS   logs/ac-evidence.json
+AC3  manager exported contacts                  298                298                PASS   logs/ac-evidence.json
+AC3  manager phones correctly masked            298                298                PASS   logs/ac-evidence.json
+AC3  manager masking failures                   0                  0                  PASS   logs/ac-evidence.json
+AC3  admin phones unmasked                      298                298                PASS   logs/ac-evidence.json
+AC3  soft-deleted identifiers found in contact  0                  0                  PASS   logs/ac-evidence.json
+AC3  soft-deleted contacts in scenario          2                  2                  PASS   logs/ac-evidence.json
+AC4  audit records for two exports              2                  2                  PASS   logs/ac-evidence.json
+AC4  all export audit fields consistent         true               true               PASS   logs/ac-evidence.json
+AC4  contact export audit fields consistent     true               true               PASS   logs/ac-evidence.json
+AC4  two exports distinguishable                true               true               PASS   logs/ac-evidence.json
+
+total_checks=31 passed=31 failed=0
+generated_at=2026-11-29T04:49:56Z
+python=3.11.9

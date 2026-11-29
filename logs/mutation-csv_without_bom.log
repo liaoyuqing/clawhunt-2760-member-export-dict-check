@@ -1,0 +1,24 @@
+generated_at: 2026-11-29T04:49:08Z
+python: 3.11.9
+platform: Windows 10
+command: python -m pytest -q
+..........F.......................................                       [100%]
+================================== FAILURES ===================================
+________________ test_reverse_control_bom_is_actually_present _________________
+
+full_export = ExportRun(job_id='8dee140b-3348-4e1f-96ed-23b370973a95', export_id='exp-e29354dcfc55', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+
+    def test_reverse_control_bom_is_actually_present(full_export):
+        """The BOM that AC2 must strip is really in the bytes, not assumed."""
+        for object_name in OBJECTS:
+            payload = full_export.files[(object_name, "csv")]
+>           assert payload.startswith(b"\xef\xbb\xbf"), object_name
+E           AssertionError: company
+E           assert False
+E            +  where False = <built-in method startswith of bytes object at 0x0000023B1F080A00>(b'\xef\xbb\xbf')
+E            +    where <built-in method startswith of bytes object at 0x0000023B1F080A00> = b'id,name,unified_social_credit_code,industry,member_level,city,contact_count,interaction_count,created_at,updated_at\...b2\xe8\x83\xbd\xe6\xba\x90,gold,\xe7\xa4\xba\xe4\xbe\x8b\xe5\xb8\x82,3,4,2026-11-06T12:00:00Z,2026-11-06T12:05:00Z\r\n'.startswith
+
+tests\test_ac1_row_counts.py:117: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_ac1_row_counts.py::test_reverse_control_bom_is_actually_present
+1 failed, 49 passed in 1.10s

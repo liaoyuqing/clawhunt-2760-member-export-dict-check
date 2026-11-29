@@ -1,0 +1,109 @@
+generated_at: 2026-11-29T04:49:08Z
+python: 3.11.9
+platform: Windows 10
+command: python -m pytest -q
+.........................................FFFF..F.F                       [100%]
+================================== FAILURES ===================================
+_____________ test_two_exports_produce_exactly_two_audit_records ______________
+
+audit_records = [{'action': 'export', 'created_at': '2026-11-29T04:49:42.998223Z', 'export_id': 'exp-e9a654641da0', 'file_rows': {'com...rt', 'created_at': '2026-11-29T04:49:43.506480Z', 'export_id': 'exp-9c60d96f3f21', 'file_rows': {'contact': 298}, ...}]
+
+    def test_two_exports_produce_exactly_two_audit_records(audit_records):
+>       assert len(audit_records) == 2, [r["export_id"] for r in audit_records]
+E       AssertionError: ['exp-e9a654641da0', 'exp-e9a654641da0', 'exp-9c60d96f3f21', 'exp-9c60d96f3f21']
+E       assert 4 == 2
+E        +  where 4 = len([{'action': 'export', 'created_at': '2026-11-29T04:49:42.998223Z', 'export_id': 'exp-e9a654641da0', 'file_rows': {'com...rt', 'created_at': '2026-11-29T04:49:43.506480Z', 'export_id': 'exp-9c60d96f3f21', 'file_rows': {'contact': 298}, ...}])
+
+tests\test_ac4_audit.py:19: AssertionError
+_______________________ test_admin_export_audit_record ________________________
+
+full_export = ExportRun(job_id='e8d9661e-04c7-4097-b0ec-c4ed5342e6b0', export_id='exp-e9a654641da0', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+audit_records = [{'action': 'export', 'created_at': '2026-11-29T04:49:42.998223Z', 'export_id': 'exp-e9a654641da0', 'file_rows': {'com...rt', 'created_at': '2026-11-29T04:49:43.506480Z', 'export_id': 'exp-9c60d96f3f21', 'file_rows': {'contact': 298}, ...}]
+
+    def test_admin_export_audit_record(full_export, audit_records):
+        expected_rows = full_export.row_counts_from_files()
+        check = check_export_audit(
+            audit_records,
+            operator=full_export.operator,
+            scope="all",
+            expected_file_rows=expected_rows,
+            export_id=full_export.export_id,
+            not_before=full_export.requested_at,
+        )
+>       assert check.ok, chr(10).join(check.problems)
+E       AssertionError: expected exactly 1 audit record for export exp-e9a654641da0, found 2
+E       assert False
+E        +  where False = AuditCheck(problems=['expected exactly 1 audit record for export exp-e9a654641da0, found 2'], inspected=2).ok
+
+tests\test_ac4_audit.py:33: AssertionError
+______________________ test_manager_export_audit_record _______________________
+
+manager_export = ExportRun(job_id='31d06322-c79c-4b3a-ba4b-a32533dbce00', export_id='exp-9c60d96f3f21', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+audit_records = [{'action': 'export', 'created_at': '2026-11-29T04:49:42.998223Z', 'export_id': 'exp-e9a654641da0', 'file_rows': {'com...rt', 'created_at': '2026-11-29T04:49:43.506480Z', 'export_id': 'exp-9c60d96f3f21', 'file_rows': {'contact': 298}, ...}]
+
+    def test_manager_export_audit_record(manager_export, audit_records):
+        expected_rows = manager_export.row_counts_from_files()
+        check = check_export_audit(
+            audit_records,
+            operator=manager_export.operator,
+            scope="contact",
+            expected_file_rows=expected_rows,
+            export_id=manager_export.export_id,
+            not_before=manager_export.requested_at,
+        )
+>       assert check.ok, chr(10).join(check.problems)
+E       AssertionError: expected exactly 1 audit record for export exp-9c60d96f3f21, found 2
+E       assert False
+E        +  where False = AuditCheck(problems=['expected exactly 1 audit record for export exp-9c60d96f3f21, found 2'], inspected=2).ok
+
+tests\test_ac4_audit.py:47: AssertionError
+____________________ test_two_records_are_distinguishable _____________________
+
+full_export = ExportRun(job_id='e8d9661e-04c7-4097-b0ec-c4ed5342e6b0', export_id='exp-e9a654641da0', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+manager_export = ExportRun(job_id='31d06322-c79c-4b3a-ba4b-a32533dbce00', export_id='exp-9c60d96f3f21', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+audit_records = [{'action': 'export', 'created_at': '2026-11-29T04:49:42.998223Z', 'export_id': 'exp-e9a654641da0', 'file_rows': {'com...rt', 'created_at': '2026-11-29T04:49:43.506480Z', 'export_id': 'exp-9c60d96f3f21', 'file_rows': {'contact': 298}, ...}]
+
+    def test_two_records_are_distinguishable(full_export, manager_export, audit_records):
+        check = check_two_exports(audit_records, full_export.export_id, manager_export.export_id)
+>       assert check.ok, chr(10).join(check.problems)
+E       AssertionError: expected 2 audit records, found 4
+E       assert False
+E        +  where False = AuditCheck(problems=['expected 2 audit records, found 4'], inspected=4).ok
+
+tests\test_ac4_audit.py:53: AssertionError
+________________ test_audit_is_read_through_the_log_interface _________________
+
+client = <httpx.Client object at 0x000002B537F59ED0>
+admin_headers = {'Authorization': 'Bearer admin@member-space.test'}
+audit_records = [{'action': 'export', 'created_at': '2026-11-29T04:49:42.998223Z', 'export_id': 'exp-e9a654641da0', 'file_rows': {'com...rt', 'created_at': '2026-11-29T04:49:43.506480Z', 'export_id': 'exp-9c60d96f3f21', 'file_rows': {'contact': 298}, ...}]
+
+    def test_audit_is_read_through_the_log_interface(client, admin_headers, audit_records):
+        """The records above came from the audit endpoint, not from a database read."""
+        response = client.get("/api/v1/audit/logs?action=export", headers=admin_headers)
+        assert response.status_code == 200
+        body = response.json()
+>       assert body["total"] == len(audit_records) == 2
+E       AssertionError: assert 4 == 2
+E        +  where 4 = len([{'action': 'export', 'created_at': '2026-11-29T04:49:42.998223Z', 'export_id': 'exp-e9a654641da0', 'file_rows': {'com...rt', 'created_at': '2026-11-29T04:49:43.506480Z', 'export_id': 'exp-9c60d96f3f21', 'file_rows': {'contact': 298}, ...}])
+
+tests\test_ac4_audit.py:92: AssertionError
+___________________ test_no_duplicate_write_for_one_export ____________________
+
+audit_records = [{'action': 'export', 'created_at': '2026-11-29T04:49:42.998223Z', 'export_id': 'exp-e9a654641da0', 'file_rows': {'com...rt', 'created_at': '2026-11-29T04:49:43.506480Z', 'export_id': 'exp-9c60d96f3f21', 'file_rows': {'contact': 298}, ...}]
+full_export = ExportRun(job_id='e8d9661e-04c7-4097-b0ec-c4ed5342e6b0', export_id='exp-e9a654641da0', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+
+    def test_no_duplicate_write_for_one_export(audit_records, full_export):
+        same = [r for r in audit_records if r["export_id"] == full_export.export_id]
+>       assert len(same) == 1
+E       AssertionError: assert 2 == 1
+E        +  where 2 = len([{'action': 'export', 'created_at': '2026-11-29T04:49:42.998223Z', 'export_id': 'exp-e9a654641da0', 'file_rows': {'com...', 'export_id': 'exp-e9a654641da0', 'file_rows': {'company': 100, 'contact': 298, 'interaction': 400, 'tag': 12}, ...}])
+
+tests\test_ac4_audit.py:103: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_ac4_audit.py::test_two_exports_produce_exactly_two_audit_records
+FAILED tests/test_ac4_audit.py::test_admin_export_audit_record - AssertionErr...
+FAILED tests/test_ac4_audit.py::test_manager_export_audit_record - AssertionE...
+FAILED tests/test_ac4_audit.py::test_two_records_are_distinguishable - Assert...
+FAILED tests/test_ac4_audit.py::test_audit_is_read_through_the_log_interface
+FAILED tests/test_ac4_audit.py::test_no_duplicate_write_for_one_export - Asse...
+6 failed, 44 passed in 5.01s

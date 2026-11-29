@@ -1,0 +1,94 @@
+{
+  "dictionary_version": "1.0",
+  "object_version": "member-space-export-v1",
+  "source": "会员空间平台数据字典 v1.0（字段名口径，字段顺序即导出列顺序）",
+  "frozen_at": "2026-11-02",
+  "notes": [
+    "field names are compared verbatim: no case folding, no snake/camel normalisation",
+    "column order is part of the contract because downstream readers address columns by position",
+    "every object carries the platform audit columns id / created_at / updated_at"
+  ],
+  "objects": {
+    "company": {
+      "label": "企业",
+      "fields": [
+        "id",
+        "name",
+        "unified_social_credit_code",
+        "industry",
+        "member_level",
+        "city",
+        "contact_count",
+        "interaction_count",
+        "created_at",
+        "updated_at"
+      ],
+      "soft_delete_column": "deleted_at",
+      "key_field": "id"
+    },
+    "contact": {
+      "label": "联系人",
+      "fields": [
+        "id",
+        "company_id",
+        "name",
+        "title",
+        "phone",
+        "email",
+        "wechat",
+        "is_primary",
+        "created_at",
+        "updated_at"
+      ],
+      "soft_delete_column": "deleted_at",
+      "key_field": "id",
+      "pii_fields": [
+        "phone",
+        "email",
+        "wechat"
+      ],
+      "masking": {
+        "field": "phone",
+        "role_excluded_from_cleartext": [
+          "org_admin"
+        ],
+        "mask_positions": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "mask_char": "*"
+      }
+    },
+    "tag": {
+      "label": "标签",
+      "fields": [
+        "id",
+        "name",
+        "category",
+        "color",
+        "company_count",
+        "created_at"
+      ],
+      "soft_delete_column": "deleted_at",
+      "key_field": "id"
+    },
+    "interaction": {
+      "label": "互动",
+      "fields": [
+        "id",
+        "company_id",
+        "contact_id",
+        "channel",
+        "subject",
+        "occurred_at",
+        "duration_minutes",
+        "summary",
+        "created_at"
+      ],
+      "soft_delete_column": "deleted_at",
+      "key_field": "id"
+    }
+  }
+}

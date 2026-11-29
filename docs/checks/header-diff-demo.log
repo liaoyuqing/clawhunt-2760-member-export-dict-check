@@ -1,0 +1,40 @@
+Header diff demonstrations, using fixtures/data_dictionary_v1.json field lists.
+Each block is the exact text the toolkit produces, so the failure message
+shown to whoever fixes the export is verifiable outside the test suite.
+
+### missing field
+contact.csv header vs dictionary v1.0
+  expected (10): id, company_id, name, title, phone, email, wechat, is_primary, created_at, updated_at
+  actual   (9): id, company_id, name, title, phone, email, is_primary, created_at, updated_at
+  missing (1): wechat
+  extra   (0): -
+  order_mismatch (0): -
+  duplicate_columns (0): -
+
+### extra internal field
+contact.csv header vs dictionary v1.0
+  expected (10): id, company_id, name, title, phone, email, wechat, is_primary, created_at, updated_at
+  actual   (11): id, company_id, name, title, phone, email, wechat, is_primary, created_at, updated_at, deleted_at
+  missing (0): -
+  extra   (1): deleted_at
+  order_mismatch (0): -
+  duplicate_columns (0): -
+
+### fields reordered
+contact.csv header vs dictionary v1.0
+  expected (10): id, company_id, name, title, phone, email, wechat, is_primary, created_at, updated_at
+  actual   (10): id, name, title, phone, email, wechat, is_primary, created_at, updated_at, company_id
+  missing (0): -
+  extra   (0): -
+  order_mismatch (9): position 1: dictionary=company_id file=name, position 2: dictionary=name file=title, position 3: dictionary=title file=phone, position 4: dictionary=phone file=email, position 5: dictionary=email file=wechat, position 6: dictionary=wechat file=is_primary, position 7: dictionary=is_primary file=created_at, position 8: dictionary=created_at file=updated_at, position 9: dictionary=updated_at file=company_id
+  duplicate_columns (0): -
+
+### duplicated column
+contact.csv header vs dictionary v1.0
+  expected (10): id, company_id, name, title, phone, email, wechat, is_primary, created_at, updated_at
+  actual   (11): id, company_id, name, title, phone, email, wechat, is_primary, created_at, updated_at, phone
+  missing (0): -
+  extra   (0): -
+  order_mismatch (0): -
+  duplicate_columns (1): phone
+

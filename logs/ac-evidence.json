@@ -1,0 +1,484 @@
+{
+  "generated_at": "2026-11-29T04:49:56Z",
+  "python": "3.11.9",
+  "scenario": {
+    "companies": 100,
+    "contacts_total": 300,
+    "contacts_soft_deleted": 2,
+    "tags": 12,
+    "interactions": 400
+  },
+  "raw_table_counts": {
+    "company": 100,
+    "contact": 300,
+    "tag": 12,
+    "interaction": 400
+  },
+  "statistics_counts": {
+    "company": 100,
+    "contact": 298,
+    "tag": 12,
+    "interaction": 400
+  },
+  "statistics_filter": "deleted_at IS NULL",
+  "row_reconciliation": [
+    "company      api= 100 csv= 100 xlsx= 100 csv_nonempty= 100 xlsx_nonempty= 100 csv_physical= 101 xlsx_dimension= 101 PASS",
+    "contact      api= 298 csv= 298 xlsx= 298 csv_nonempty= 298 xlsx_nonempty= 298 csv_physical= 299 xlsx_dimension= 299 PASS",
+    "tag          api=  12 csv=  12 xlsx=  12 csv_nonempty=  12 xlsx_nonempty=  12 csv_physical=  13 xlsx_dimension=  13 PASS",
+    "interaction  api= 400 csv= 400 xlsx= 400 csv_nonempty= 400 xlsx_nonempty= 400 csv_physical= 801 xlsx_dimension= 401 PASS"
+  ],
+  "off_by_explanation": "raw table count 300 exceeds the exported 298 by 2 soft-deleted rows; the statistics interface must also filter deleted_at IS NULL",
+  "headers": {
+    "company.csv": {
+      "verdict": "PASS",
+      "missing": [],
+      "extra": [],
+      "order_mismatch": [],
+      "duplicate_columns": [],
+      "expected_count": 10,
+      "actual_count": 10
+    },
+    "company.xlsx": {
+      "verdict": "PASS",
+      "missing": [],
+      "extra": [],
+      "order_mismatch": [],
+      "duplicate_columns": [],
+      "expected_count": 10,
+      "actual_count": 10
+    },
+    "contact.csv": {
+      "verdict": "PASS",
+      "missing": [],
+      "extra": [],
+      "order_mismatch": [],
+      "duplicate_columns": [],
+      "expected_count": 10,
+      "actual_count": 10
+    },
+    "contact.xlsx": {
+      "verdict": "PASS",
+      "missing": [],
+      "extra": [],
+      "order_mismatch": [],
+      "duplicate_columns": [],
+      "expected_count": 10,
+      "actual_count": 10
+    },
+    "tag.csv": {
+      "verdict": "PASS",
+      "missing": [],
+      "extra": [],
+      "order_mismatch": [],
+      "duplicate_columns": [],
+      "expected_count": 6,
+      "actual_count": 6
+    },
+    "tag.xlsx": {
+      "verdict": "PASS",
+      "missing": [],
+      "extra": [],
+      "order_mismatch": [],
+      "duplicate_columns": [],
+      "expected_count": 6,
+      "actual_count": 6
+    },
+    "interaction.csv": {
+      "verdict": "PASS",
+      "missing": [],
+      "extra": [],
+      "order_mismatch": [],
+      "duplicate_columns": [],
+      "expected_count": 9,
+      "actual_count": 9
+    },
+    "interaction.xlsx": {
+      "verdict": "PASS",
+      "missing": [],
+      "extra": [],
+      "order_mismatch": [],
+      "duplicate_columns": [],
+      "expected_count": 9,
+      "actual_count": 9
+    }
+  },
+  "masking": {
+    "exported": 298,
+    "masked_ok": 298,
+    "failures": []
+  },
+  "admin_export_files": [
+    {
+      "object": "company",
+      "format": "csv",
+      "filename": "company.csv",
+      "rows": 100,
+      "bytes": 15552
+    },
+    {
+      "object": "company",
+      "format": "xlsx",
+      "filename": "company.xlsx",
+      "rows": 100,
+      "bytes": 10319
+    },
+    {
+      "object": "contact",
+      "format": "csv",
+      "filename": "contact.csv",
+      "rows": 298,
+      "bytes": 61366
+    },
+    {
+      "object": "contact",
+      "format": "xlsx",
+      "filename": "contact.xlsx",
+      "rows": 298,
+      "bytes": 21768
+    },
+    {
+      "object": "tag",
+      "format": "csv",
+      "filename": "tag.csv",
+      "rows": 12,
+      "bytes": 1072
+    },
+    {
+      "object": "tag",
+      "format": "xlsx",
+      "filename": "tag.xlsx",
+      "rows": 12,
+      "bytes": 5406
+    },
+    {
+      "object": "interaction",
+      "format": "csv",
+      "filename": "interaction.csv",
+      "rows": 400,
+      "bytes": 100593
+    },
+    {
+      "object": "interaction",
+      "format": "xlsx",
+      "filename": "interaction.xlsx",
+      "rows": 400,
+      "bytes": 23861
+    }
+  ],
+  "manager_export_files": [
+    {
+      "object": "contact",
+      "format": "csv",
+      "filename": "contact.csv",
+      "rows": 298,
+      "bytes": 61366
+    },
+    {
+      "object": "contact",
+      "format": "xlsx",
+      "filename": "contact.xlsx",
+      "rows": 298,
+      "bytes": 21769
+    }
+  ],
+  "audit_records": [
+    {
+      "id": "f966e3bf-c6f8-41bc-aa2d-73a8edb916f6",
+      "action": "export",
+      "operator": "admin@member-space.test",
+      "operator_role": "org_admin",
+      "scope": "all",
+      "objects": [
+        "company",
+        "contact",
+        "tag",
+        "interaction"
+      ],
+      "formats": [
+        "csv",
+        "xlsx"
+      ],
+      "file_rows": {
+        "company": 100,
+        "contact": 298,
+        "tag": 12,
+        "interaction": 400
+      },
+      "row_count": 810,
+      "export_id": "exp-e420b19e416e",
+      "status": "succeeded",
+      "created_at": "2026-11-29T04:49:56.541723Z"
+    },
+    {
+      "id": "aff24471-ec8b-4423-b389-1f1f40d3643c",
+      "action": "export",
+      "operator": "manager@member-space.test",
+      "operator_role": "member_manager",
+      "scope": "contact",
+      "objects": [
+        "contact"
+      ],
+      "formats": [
+        "csv",
+        "xlsx"
+      ],
+      "file_rows": {
+        "contact": 298
+      },
+      "row_count": 298,
+      "export_id": "exp-d12dba245b1d",
+      "status": "succeeded",
+      "created_at": "2026-11-29T04:49:56.771640Z"
+    }
+  ],
+  "states": [
+    {
+      "ac": "AC1",
+      "check": "company.csv rows",
+      "expected": "100",
+      "actual": "100",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC1",
+      "check": "company.xlsx rows",
+      "expected": "100",
+      "actual": "100",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC1",
+      "check": "company csv vs xlsx identical",
+      "expected": "true",
+      "actual": "true",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC1",
+      "check": "contact.csv rows",
+      "expected": "298",
+      "actual": "298",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC1",
+      "check": "contact.xlsx rows",
+      "expected": "298",
+      "actual": "298",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC1",
+      "check": "contact csv vs xlsx identical",
+      "expected": "true",
+      "actual": "true",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC1",
+      "check": "tag.csv rows",
+      "expected": "12",
+      "actual": "12",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC1",
+      "check": "tag.xlsx rows",
+      "expected": "12",
+      "actual": "12",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC1",
+      "check": "tag csv vs xlsx identical",
+      "expected": "true",
+      "actual": "true",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC1",
+      "check": "interaction.csv rows",
+      "expected": "400",
+      "actual": "400",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC1",
+      "check": "interaction.xlsx rows",
+      "expected": "400",
+      "actual": "400",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC1",
+      "check": "interaction csv vs xlsx identical",
+      "expected": "true",
+      "actual": "true",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC1",
+      "check": "contact raw table count minus live count",
+      "expected": "2",
+      "actual": "2",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC2",
+      "check": "company.csv header vs dictionary",
+      "expected": "no diff",
+      "actual": "no diff",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC2",
+      "check": "company.xlsx header vs dictionary",
+      "expected": "no diff",
+      "actual": "no diff",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC2",
+      "check": "contact.csv header vs dictionary",
+      "expected": "no diff",
+      "actual": "no diff",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC2",
+      "check": "contact.xlsx header vs dictionary",
+      "expected": "no diff",
+      "actual": "no diff",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC2",
+      "check": "tag.csv header vs dictionary",
+      "expected": "no diff",
+      "actual": "no diff",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC2",
+      "check": "tag.xlsx header vs dictionary",
+      "expected": "no diff",
+      "actual": "no diff",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC2",
+      "check": "interaction.csv header vs dictionary",
+      "expected": "no diff",
+      "actual": "no diff",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC2",
+      "check": "interaction.xlsx header vs dictionary",
+      "expected": "no diff",
+      "actual": "no diff",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC3",
+      "check": "manager exported contacts",
+      "expected": "298",
+      "actual": "298",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC3",
+      "check": "manager phones correctly masked",
+      "expected": "298",
+      "actual": "298",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC3",
+      "check": "manager masking failures",
+      "expected": "0",
+      "actual": "0",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC3",
+      "check": "admin phones unmasked",
+      "expected": "298",
+      "actual": "298",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC3",
+      "check": "soft-deleted identifiers found in contact export",
+      "expected": "0",
+      "actual": "0",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC3",
+      "check": "soft-deleted contacts in scenario",
+      "expected": "2",
+      "actual": "2",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC4",
+      "check": "audit records for two exports",
+      "expected": "2",
+      "actual": "2",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC4",
+      "check": "all export audit fields consistent",
+      "expected": "true",
+      "actual": "true",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC4",
+      "check": "contact export audit fields consistent",
+      "expected": "true",
+      "actual": "true",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    },
+    {
+      "ac": "AC4",
+      "check": "two exports distinguishable",
+      "expected": "true",
+      "actual": "true",
+      "result": "PASS",
+      "evidence": "logs/ac-evidence.json"
+    }
+  ]
+}

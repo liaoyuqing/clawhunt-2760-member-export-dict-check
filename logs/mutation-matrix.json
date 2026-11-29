@@ -1,0 +1,120 @@
+{
+  "generated_at": "2026-11-29T04:49:08Z",
+  "clean_exit_code": 0,
+  "clean_counts": {
+    "passed": 50,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "mutations": [
+    {
+      "mutation": "no_soft_delete_filter",
+      "exit_code": 1,
+      "failed": 7,
+      "tests": [
+        "tests/test_ac1_row_counts.py::test_expected_volumes_for_the_baseline_scenario",
+        "tests/test_ac3_masking_soft_delete.py::test_contact_count_is_two_short_of_the_table",
+        "tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[csv]",
+        "tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[xlsx]",
+        "tests/test_ac3_masking_soft_delete.py::test_soft_deleted_contacts_absent_from_contact_file",
+        "tests/test_ac3_masking_soft_delete.py::test_soft_deleted_contacts_absent_from_every_file",
+        "tests/test_ac4_audit.py::test_two_records_are_distinguishable"
+      ]
+    },
+    {
+      "mutation": "mask_wrong_window",
+      "exit_code": 1,
+      "failed": 3,
+      "tests": [
+        "tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[csv]",
+        "tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[xlsx]",
+        "tests/test_ac3_masking_soft_delete.py::test_masked_values_keep_prefix_and_suffix_verbatim"
+      ]
+    },
+    {
+      "mutation": "mask_collapsed",
+      "exit_code": 1,
+      "failed": 3,
+      "tests": [
+        "tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[csv]",
+        "tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[xlsx]",
+        "tests/test_ac3_masking_soft_delete.py::test_masked_values_keep_prefix_and_suffix_verbatim"
+      ]
+    },
+    {
+      "mutation": "mask_applied_to_admin",
+      "exit_code": 1,
+      "failed": 2,
+      "tests": [
+        "tests/test_ac3_masking_soft_delete.py::test_admin_export_is_not_masked",
+        "tests/test_ac3_masking_soft_delete.py::test_same_data_two_roles_differ_only_in_masked_column"
+      ]
+    },
+    {
+      "mutation": "csv_without_bom",
+      "exit_code": 1,
+      "failed": 1,
+      "tests": [
+        "tests/test_ac1_row_counts.py::test_reverse_control_bom_is_actually_present"
+      ]
+    },
+    {
+      "mutation": "xlsx_drops_last_row",
+      "exit_code": 1,
+      "failed": 6,
+      "tests": [
+        "tests/test_ac1_row_counts.py::test_csv_and_xlsx_agree_record_by_record",
+        "tests/test_ac1_row_counts.py::test_row_count_matches_statistics_per_object[company]",
+        "tests/test_ac1_row_counts.py::test_row_count_matches_statistics_per_object[contact]",
+        "tests/test_ac1_row_counts.py::test_row_count_matches_statistics_per_object[interaction]",
+        "tests/test_ac1_row_counts.py::test_row_count_matches_statistics_per_object[tag]",
+        "tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[xlsx]"
+      ]
+    },
+    {
+      "mutation": "contact_column_reordered",
+      "exit_code": 1,
+      "failed": 3,
+      "tests": [
+        "tests/test_ac2_dictionary.py::test_header_matches_dictionary[csv-contact]",
+        "tests/test_ac2_dictionary.py::test_header_matches_dictionary[xlsx-contact]",
+        "tests/test_ac2_dictionary.py::test_header_order_matches_dictionary_exactly"
+      ]
+    },
+    {
+      "mutation": "internal_column_exported",
+      "exit_code": 1,
+      "failed": 3,
+      "tests": [
+        "tests/test_ac2_dictionary.py::test_header_matches_dictionary[csv-contact]",
+        "tests/test_ac2_dictionary.py::test_header_matches_dictionary[xlsx-contact]",
+        "tests/test_ac2_dictionary.py::test_header_order_matches_dictionary_exactly"
+      ]
+    },
+    {
+      "mutation": "audit_duplicate_write",
+      "exit_code": 1,
+      "failed": 6,
+      "tests": [
+        "tests/test_ac4_audit.py::test_admin_export_audit_record",
+        "tests/test_ac4_audit.py::test_audit_is_read_through_the_log_interface",
+        "tests/test_ac4_audit.py::test_manager_export_audit_record",
+        "tests/test_ac4_audit.py::test_no_duplicate_write_for_one_export",
+        "tests/test_ac4_audit.py::test_two_exports_produce_exactly_two_audit_records",
+        "tests/test_ac4_audit.py::test_two_records_are_distinguishable"
+      ]
+    },
+    {
+      "mutation": "audit_planned_row_count",
+      "exit_code": 1,
+      "failed": 4,
+      "tests": [
+        "tests/test_ac4_audit.py::test_admin_export_audit_record",
+        "tests/test_ac4_audit.py::test_audit_row_counts_equal_downloaded_artifacts",
+        "tests/test_ac4_audit.py::test_manager_export_audit_record",
+        "tests/test_ac4_audit.py::test_two_records_are_distinguishable"
+      ]
+    }
+  ]
+}
