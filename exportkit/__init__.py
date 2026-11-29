@@ -12,7 +12,7 @@ from .files import (
     read_xlsx_table,
 )
 from .headers import HeaderDiff, compare_headers, dictionary_meta, load_dictionary
-from .mask import MaskCheck, audit_masking, check_masked, masking_is_absent
+from .mask import MaskCheck, MaskSpec, audit_masking, check_masked, load_mask_spec, masking_is_absent
 from .rows import RowCountReport, expected_live_count, explain_off_by, reconcile
 
 __all__ = [
@@ -21,6 +21,7 @@ __all__ = [
     "BOM_CHAR",
     "HeaderDiff",
     "MaskCheck",
+    "MaskSpec",
     "RowCountReport",
     "Table",
     "audit_masking",
@@ -33,6 +34,7 @@ __all__ = [
     "explain_off_by",
     "load_artifact",
     "load_dictionary",
+    "load_mask_spec",
     "masking_is_absent",
     "naive_split_count",
     "read_csv_table",

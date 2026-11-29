@@ -31,6 +31,7 @@ from exportkit import (  # noqa: E402
     compare_headers,
     explain_off_by,
     load_dictionary,
+    load_mask_spec,
     read_csv_table,
     read_xlsx_table,
     reconcile,
@@ -39,6 +40,7 @@ LOGS = ROOT / "logs"
 DOCS = ROOT / "docs" / "checks"
 REPORTS = ROOT / "reports"
 DICTIONARY = ROOT / "fixtures" / "data_dictionary_v1.json"
+MASK_SPEC = load_mask_spec(DICTIONARY)
 OBJECTS = ["company", "contact", "tag", "interaction"]
 
 
@@ -155,7 +157,9 @@ def main() -> int:
     originals = {c.id: c.phone for c in baseline["contacts"]}
     manager_rows = manager_csv.as_dicts()
     admin_rows = admin_csv.as_dicts()
-    masked = audit_masking([(row["phone"], originals[row["id"]]) for row in manager_rows])
+    masked = audit_masking(
+        [(row["phone"], originals[row["id"]]) for row in manager_rows], MASK_SPEC
+    )
     record("AC3", "manager exported contacts", 298, len(manager_rows), "logs/ac-evidence.json")
     record("AC3", "manager phones correctly masked", 298, masked.masked_ok, "logs/ac-evidence.json")
     record("AC3", "manager masking failures", 0, len(masked.failures), "logs/ac-evidence.json")

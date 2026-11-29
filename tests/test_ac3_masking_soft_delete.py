@@ -11,10 +11,13 @@ would be just as much of a leak.
 from __future__ import annotations
 
 import pytest
+from pathlib import Path
 
-from exportkit import audit_masking, check_masked, masking_is_absent
+from exportkit import MaskSpec, audit_masking, check_masked, load_mask_spec, masking_is_absent
 
 pytestmark = pytest.mark.ac3
+
+SPEC = load_mask_spec(Path(__file__).resolve().parents[1] / "fixtures" / "data_dictionary_v1.json")
 
 
 def _phone_map(table):
@@ -36,7 +39,7 @@ def test_manager_phones_masked_in_middle_four(manager_export, baseline, fmt):
     table = manager_export.table("contact", fmt)
     originals = {c.id: c.phone for c in baseline["contacts"]}
     pairs = [(row["phone"], originals[row["id"]]) for row in table.as_dicts()]
-    result = audit_masking(pairs)
+    result = audit_masking(pairs, SPEC)
     assert result.total == 298
     assert result.failures == [], chr(10).join(result.failures)
     assert result.masked_ok == 298
@@ -119,9 +122,9 @@ def test_reverse_control_weak_assertion_would_pass_a_broken_mask():
         "1380013****": "wrong window",
     }
     for value, why in broken_variants.items():
-        assert check_masked(value, original) != [], why
+        assert check_masked(value, original, SPEC) != [], why
         assert "*" in value or value == original, why
-    assert check_masked("138****0001", original) == []
+    assert check_masked("138****0001", original, SPEC) == []
 
 
 def test_manager_cannot_start_a_full_export(client, manager_headers):
@@ -134,3 +137,36 @@ def test_manager_cannot_start_a_full_export(client, manager_headers):
 def test_viewer_cannot_export_contacts(client, viewer_headers):
     response = client.post("/admin/export", json={"scope": "contact"}, headers=viewer_headers)
     assert response.status_code == 403
+
+def test_mask_window_comes_from_the_dictionary_not_the_code():
+    """AC3's window is the dictionary's, so moving it there moves the assertions."""
+    assert SPEC.positions == (4, 5, 6, 7)
+    assert SPEC.char == "*"
+    assert SPEC.masked_value == "****"
+    assert (SPEC.start, SPEC.stop) == (3, 7)
+
+
+def test_a_different_declared_window_is_honoured():
+    """Prove the check is parameterised: hide positions 8-11 and it flips verdicts."""
+    moved = MaskSpec(positions=(8, 9, 10, 11), char="#")
+    original = "13800130001"
+    shifted = "1380013####"
+    assert check_masked(shifted, original, moved) == []
+    assert check_masked("138****0001", original, moved) != []
+
+
+def test_manager_export_keeps_every_other_contact_field_intact(full_export, manager_export):
+    """Only the phone column may differ: same rows, same ids, same people."""
+    admin = full_export.csv_table("contact")
+    manager = manager_export.csv_table("contact")
+    assert admin.header == manager.header
+    admin_rows = admin.as_dicts()
+    manager_rows = manager.as_dicts()
+    assert [row["id"] for row in admin_rows] == [row["id"] for row in manager_rows]
+    differing = {
+        column
+        for left, right in zip(admin_rows, manager_rows)
+        for column in admin.header
+        if left[column] != right[column]
+    }
+    assert differing == {"phone"}

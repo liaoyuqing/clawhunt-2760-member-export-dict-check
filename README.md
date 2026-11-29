@@ -24,11 +24,11 @@ python -m pytest -q
 预期输出（实测，见 `logs/pytest-clean.log`，末尾汇总行为）：
 
 ```
-66 passed in 3.43s
+71 passed in 8.68s
 ```
 
-每次运行耗时不同，判定标准是汇总行里的 `66 passed` 与退出码 0；本仓库 `logs/exit-codes.log` 记录了本次交付时的真实退出码。
-公开可访问性复核：把仓库归档（`https://codeload.github.com/<owner>/<repo>/tar.gz/refs/heads/main`）解包到空目录，在里面跑**同一条** `python -m pytest -q`，得到的汇总行仍是 `66 passed`——没有 `-m` 过滤、没有 skip，两次必须是同一个数字。`build_report.py` 在该目录同样 31/31，`run_matrix.py` 同样 survivors=0。
+每次运行耗时不同，判定标准是汇总行里的 `71 passed` 与退出码 0；本仓库 `logs/exit-codes.log` 记录了本次交付时的真实退出码。
+公开可访问性复核：把仓库归档（`https://codeload.github.com/<owner>/<repo>/tar.gz/refs/heads/main`）解包到空目录，在里面跑**同一条** `python -m pytest -q`，得到的汇总行仍是 `71 passed`——没有 `-m` 过滤、没有 skip，两次必须是同一个数字。`build_report.py` 在该目录同样 31/31，`run_matrix.py` 同样 survivors=0。
 
 
 再生成运行报告与全部证据：
@@ -59,10 +59,10 @@ exportkit/      导出比对工具函数（本次交付物之一）
   files.py      解析 CSV/xlsx，BOM 与物理行陷阱显式建模
   rows.py       行数三方对账（接口统计 / CSV / xlsx）
   headers.py    表头双向比对：missing / extra / 顺序 / 重复列
-  mask.py       手机号三段式脱敏校验
+  mask.py       手机号三段式脱敏校验，窗口与掩码字符读自字典
   audit.py      审计记录逐字段核对
 fixtures/       data_dictionary_v1.json（数据字典 v1.0）
-tests/          66 条用例：4 个 AC 文件 54 条 + 可复现性 8 条 + 密钥卫生 4 条
+tests/          71 条用例：4 个 AC 文件 59 条 + 可复现性 8 条 + 密钥卫生 4 条
 mutations/      缺陷注入插件，仅用于证明用例会变红
 scripts/        build_report.py / run_matrix.py
 logs/           真实 stdout、退出码、变异矩阵、AC 证据 JSON
@@ -74,12 +74,12 @@ reports/        run-report.md（运行报告，本次交付物之一）
 
 | AC | 文件 | 用例数 | 断言要点 |
 | --- | --- | --- | --- |
-| AC1 4 个文件行数与接口统计逐一相等 | `tests/test_ac1_row_counts.py` | 13 | 每对象三方对账（接口统计 / CSV / xlsx）；CSV 与 xlsx 逐行逐列一致；作业汇总行数取自真实字节；解析自检；两个反向对照证明 BOM 与引号内换行确实存在于本数据集 |
-| AC2 表头与字典比对无差异，差异时输出缺失与多余字段 | `tests/test_ac2_dictionary.py` | 18 | 8 个文件逐一比对字典；顺序敏感；missing / extra / order_mismatch / duplicate_columns 四类差异各自有用例；断言异常信息里带具体字段名 |
-| AC3 非管理员手机号脱敏、软删除不出现 | `tests/test_ac3_masking_soft_delete.py` | 12 | 中间 4 位（第 4–7 位）为星号且前 3 位与后 4 位与原值一致；管理员导出不脱敏；两角色导出仅 phone 列不同；软删除的 2 条在全部 8 个文件中按 id/手机/邮箱/微信/姓名都检索不到；越权导出返回 403 |
+| AC1 4 个文件行数与接口统计逐一相等 | `tests/test_ac1_row_counts.py` | 13 | 每对象四方对账（接口统计 / 作业记录 / CSV / xlsx）；CSV 与 xlsx 逐行逐列一致；作业汇总行数取自真实字节；解析自检；两个反向对照证明 BOM 与引号内换行确实存在于本数据集 |
+| AC2 表头与字典比对无差异，差异时输出缺失与多余字段 | `tests/test_ac2_dictionary.py` | 20 | 8 个文件逐一比对字典；顺序敏感（缺列时也照报错位）；missing / extra / order_mismatch / duplicate_columns 四类差异各自有用例；断言异常信息里带具体字段名 |
+| AC3 非管理员手机号脱敏、软删除不出现 | `tests/test_ac3_masking_soft_delete.py` | 15 | 脱敏窗口与掩码字符读自字典（`contact.masking`），改字典即改用例；中间 4 位为星号且前 3 位与后 4 位与原值一致；管理员导出不脱敏；两角色导出仅 phone 列不同；软删除的 2 条在全部 8 个文件中按 id/手机/邮箱/微信/姓名都检索不到；越权导出返回 403 |
 | AC4 两次导出对应 2 条审计记录 | `tests/test_ac4_audit.py` | 11 | 恰 2 条；每条的操作人/角色/范围/文件行数与该次真实产物一致；时间戳晚于请求；通过审计接口读取而非查库；同一导出不重复写 |
 
-四类合计 54 条（13 + 18 + 12 + 11），全部带 `ac1`/`ac2`/`ac3`/`ac4` 标记，可按 `-m ac3` 单独执行。
+四类合计 59 条（13 + 20 + 15 + 11），全部带 `ac1`/`ac2`/`ac3`/`ac4` 标记，可按 `-m ac3` 单独执行。
 
 另有 `tests/test_reproducibility.py` 8 条（标记 `repro`），专门回答「凭什么叫别人也能得到同样的数字」：场景由 `app/store.py::build_baseline()` 按常量生成——UUID 由整数推导、基准时间戳固定为 `BASE_TIME`、遍历有序，源码里没有 `random` 模块也没有时钟读取；`fixtures/baseline_manifest.json` 把这些常量写成机器可读的清单，`test_scenario_construction_has_no_randomness_or_clock_reads` 直接扫源码守住这条，`test_two_independent_instances_produce_byte_identical_files` 跑两遍导出并逐字节比对产物。
 

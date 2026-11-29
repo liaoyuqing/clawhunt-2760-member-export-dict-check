@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import csv
 import io
+import json
 import os
 import shutil
 import tempfile
@@ -76,14 +77,42 @@ OBJECT_LABELS = {
 
 FORMATS = ("csv", "xlsx")
 
-PHONE_MASK = "****"
+DICTIONARY_PATH = Path(__file__).resolve().parents[1] / "fixtures" / "data_dictionary_v1.json"
+
+
+def _load_masking_contract() -> dict[str, Any]:
+    """Read contact.masking from the data dictionary: the single source of truth.
+
+    The product does not get to invent the masked window, the mask character or
+    the role exemption - all three are declared in fixtures/data_dictionary_v1.json
+    next to the field list, and this service derives them from there so the two
+    can never drift apart unnoticed.
+    """
+    payload = json.loads(DICTIONARY_PATH.read_text(encoding="utf-8"))
+    spec = payload["objects"]["contact"]["masking"]
+    positions = tuple(int(position) for position in spec["mask_positions"])
+    if not positions:
+        raise RuntimeError("dictionary declares an empty mask_positions list")
+    return {
+        "positions": positions,
+        "char": str(spec["mask_char"]),
+        "cleartext_roles": tuple(str(role) for role in spec["role_excluded_from_cleartext"]),
+    }
+
+
+MASKING = _load_masking_contract()
+MASK_POSITIONS: tuple[int, ...] = MASKING["positions"]
+MASK_CHAR: str = MASKING["char"]
+CLEARTEXT_ROLES: tuple[str, ...] = MASKING["cleartext_roles"]
+PHONE_MASK = MASK_CHAR * len(MASK_POSITIONS)
 
 
 def mask_phone(phone: str) -> str:
-    """Mask positions 4-7 (0-based slice 3:7) of an 11-digit mainland number."""
+    """Mask the dictionary-declared window of an 11-digit mainland number."""
     if not phone or len(phone) != 11:
         return phone
-    return phone[:3] + PHONE_MASK + phone[7:]
+    start, stop = min(MASK_POSITIONS) - 1, max(MASK_POSITIONS)
+    return phone[:start] + PHONE_MASK + phone[stop:]
 
 
 def _cell(value: Any) -> str:
@@ -188,7 +217,7 @@ class ExportService:
         try:
             time.sleep(float(os.environ.get("MEMBER_EXPORT_JOB_DELAY", "0.12")))
             os.makedirs(job.directory, exist_ok=True)
-            masked = job.role != "org_admin"
+            masked = job.role not in CLEARTEXT_ROLES
             files: list[dict[str, Any]] = []
             row_counts: dict[str, int] = {}
             for object_name in job.objects:

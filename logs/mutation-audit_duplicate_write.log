@@ -1,24 +1,24 @@
-generated_at: 2026-11-29T06:37:39Z
+generated_at: 2026-11-29T07:08:22Z
 python: 3.11.9
 platform: Windows 10
 command: python -m pytest -q
-...........................................FFFF....F.F............       [100%]
+................................................FFFF....F.F............  [100%]
 ================================== FAILURES ===================================
 _____________ test_two_exports_produce_exactly_two_audit_records ______________
 
-audit_records = [{'action': 'export', 'created_at': '2026-11-29T06:38:30.430016Z', 'export_id': 'exp-12176dd61df0', 'file_rows': {'com...rt', 'created_at': '2026-11-29T06:38:30.858950Z', 'export_id': 'exp-21477a81adf9', 'file_rows': {'contact': 298}, ...}]
+audit_records = [{'action': 'export', 'created_at': '2026-11-29T07:09:14.669225Z', 'export_id': 'exp-e101c76c545d', 'file_rows': {'com...rt', 'created_at': '2026-11-29T07:09:15.032285Z', 'export_id': 'exp-33f7ead1cd6f', 'file_rows': {'contact': 298}, ...}]
 
     def test_two_exports_produce_exactly_two_audit_records(audit_records):
 >       assert len(audit_records) == 2, [r["export_id"] for r in audit_records]
-E       AssertionError: ['exp-12176dd61df0', 'exp-12176dd61df0', 'exp-21477a81adf9', 'exp-21477a81adf9']
+E       AssertionError: ['exp-e101c76c545d', 'exp-e101c76c545d', 'exp-33f7ead1cd6f', 'exp-33f7ead1cd6f']
 E       assert 4 == 2
-E        +  where 4 = len([{'action': 'export', 'created_at': '2026-11-29T06:38:30.430016Z', 'export_id': 'exp-12176dd61df0', 'file_rows': {'com...rt', 'created_at': '2026-11-29T06:38:30.858950Z', 'export_id': 'exp-21477a81adf9', 'file_rows': {'contact': 298}, ...}])
+E        +  where 4 = len([{'action': 'export', 'created_at': '2026-11-29T07:09:14.669225Z', 'export_id': 'exp-e101c76c545d', 'file_rows': {'com...rt', 'created_at': '2026-11-29T07:09:15.032285Z', 'export_id': 'exp-33f7ead1cd6f', 'file_rows': {'contact': 298}, ...}])
 
 tests\test_ac4_audit.py:27: AssertionError
 _______________________ test_admin_export_audit_record ________________________
 
-full_export = ExportRun(job_id='5adf6eb9-8391-48ae-8522-541a9e12b0fc', export_id='exp-12176dd61df0', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
-audit_records = [{'action': 'export', 'created_at': '2026-11-29T06:38:30.430016Z', 'export_id': 'exp-12176dd61df0', 'file_rows': {'com...rt', 'created_at': '2026-11-29T06:38:30.858950Z', 'export_id': 'exp-21477a81adf9', 'file_rows': {'contact': 298}, ...}]
+full_export = ExportRun(job_id='5e681406-9374-4646-9828-86159fcd1780', export_id='exp-e101c76c545d', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+audit_records = [{'action': 'export', 'created_at': '2026-11-29T07:09:14.669225Z', 'export_id': 'exp-e101c76c545d', 'file_rows': {'com...rt', 'created_at': '2026-11-29T07:09:15.032285Z', 'export_id': 'exp-33f7ead1cd6f', 'file_rows': {'contact': 298}, ...}]
 
     def test_admin_export_audit_record(full_export, audit_records):
         expected_rows = full_export.row_counts_from_files()
@@ -31,15 +31,15 @@ audit_records = [{'action': 'export', 'created_at': '2026-11-29T06:38:30.430016Z
             not_before=full_export.requested_at,
         )
 >       assert check.ok, chr(10).join(check.problems)
-E       AssertionError: expected exactly 1 audit record for export exp-12176dd61df0, found 2
+E       AssertionError: expected exactly 1 audit record for export exp-e101c76c545d, found 2
 E       assert False
-E        +  where False = AuditCheck(problems=['expected exactly 1 audit record for export exp-12176dd61df0, found 2'], inspected=2).ok
+E        +  where False = AuditCheck(problems=['expected exactly 1 audit record for export exp-e101c76c545d, found 2'], inspected=2).ok
 
 tests\test_ac4_audit.py:41: AssertionError
 ______________________ test_manager_export_audit_record _______________________
 
-manager_export = ExportRun(job_id='8d7be375-b4ac-426c-8287-7a31c3a20f05', export_id='exp-21477a81adf9', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
-audit_records = [{'action': 'export', 'created_at': '2026-11-29T06:38:30.430016Z', 'export_id': 'exp-12176dd61df0', 'file_rows': {'com...rt', 'created_at': '2026-11-29T06:38:30.858950Z', 'export_id': 'exp-21477a81adf9', 'file_rows': {'contact': 298}, ...}]
+manager_export = ExportRun(job_id='06af222a-eb99-4a83-b5ed-4abfcc32976a', export_id='exp-33f7ead1cd6f', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+audit_records = [{'action': 'export', 'created_at': '2026-11-29T07:09:14.669225Z', 'export_id': 'exp-e101c76c545d', 'file_rows': {'com...rt', 'created_at': '2026-11-29T07:09:15.032285Z', 'export_id': 'exp-33f7ead1cd6f', 'file_rows': {'contact': 298}, ...}]
 
     def test_manager_export_audit_record(manager_export, audit_records):
         expected_rows = manager_export.row_counts_from_files()
@@ -52,16 +52,16 @@ audit_records = [{'action': 'export', 'created_at': '2026-11-29T06:38:30.430016Z
             not_before=manager_export.requested_at,
         )
 >       assert check.ok, chr(10).join(check.problems)
-E       AssertionError: expected exactly 1 audit record for export exp-21477a81adf9, found 2
+E       AssertionError: expected exactly 1 audit record for export exp-33f7ead1cd6f, found 2
 E       assert False
-E        +  where False = AuditCheck(problems=['expected exactly 1 audit record for export exp-21477a81adf9, found 2'], inspected=2).ok
+E        +  where False = AuditCheck(problems=['expected exactly 1 audit record for export exp-33f7ead1cd6f, found 2'], inspected=2).ok
 
 tests\test_ac4_audit.py:55: AssertionError
 ____________________ test_two_records_are_distinguishable _____________________
 
-full_export = ExportRun(job_id='5adf6eb9-8391-48ae-8522-541a9e12b0fc', export_id='exp-12176dd61df0', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
-manager_export = ExportRun(job_id='8d7be375-b4ac-426c-8287-7a31c3a20f05', export_id='exp-21477a81adf9', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
-audit_records = [{'action': 'export', 'created_at': '2026-11-29T06:38:30.430016Z', 'export_id': 'exp-12176dd61df0', 'file_rows': {'com...rt', 'created_at': '2026-11-29T06:38:30.858950Z', 'export_id': 'exp-21477a81adf9', 'file_rows': {'contact': 298}, ...}]
+full_export = ExportRun(job_id='5e681406-9374-4646-9828-86159fcd1780', export_id='exp-e101c76c545d', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+manager_export = ExportRun(job_id='06af222a-eb99-4a83-b5ed-4abfcc32976a', export_id='exp-33f7ead1cd6f', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+audit_records = [{'action': 'export', 'created_at': '2026-11-29T07:09:14.669225Z', 'export_id': 'exp-e101c76c545d', 'file_rows': {'com...rt', 'created_at': '2026-11-29T07:09:15.032285Z', 'export_id': 'exp-33f7ead1cd6f', 'file_rows': {'contact': 298}, ...}]
 
     def test_two_records_are_distinguishable(full_export, manager_export, audit_records):
         check = check_two_exports(audit_records, full_export.export_id, manager_export.export_id)
@@ -73,9 +73,9 @@ E        +  where False = AuditCheck(problems=['expected 2 audit records, found 
 tests\test_ac4_audit.py:61: AssertionError
 ________________ test_audit_is_read_through_the_log_interface _________________
 
-client = <httpx.Client object at 0x00000201D8BDF1D0>
+client = <httpx.Client object at 0x000002A80841DB90>
 admin_headers = {'Authorization': 'Bearer admin@member-space.test'}
-audit_records = [{'action': 'export', 'created_at': '2026-11-29T06:38:30.430016Z', 'export_id': 'exp-12176dd61df0', 'file_rows': {'com...rt', 'created_at': '2026-11-29T06:38:30.858950Z', 'export_id': 'exp-21477a81adf9', 'file_rows': {'contact': 298}, ...}]
+audit_records = [{'action': 'export', 'created_at': '2026-11-29T07:09:14.669225Z', 'export_id': 'exp-e101c76c545d', 'file_rows': {'com...rt', 'created_at': '2026-11-29T07:09:15.032285Z', 'export_id': 'exp-33f7ead1cd6f', 'file_rows': {'contact': 298}, ...}]
 
     def test_audit_is_read_through_the_log_interface(client, admin_headers, audit_records):
         """The records above came from the audit endpoint, not from a database read."""
@@ -84,19 +84,19 @@ audit_records = [{'action': 'export', 'created_at': '2026-11-29T06:38:30.430016Z
         body = response.json()
 >       assert body["total"] == len(audit_records) == 2
 E       AssertionError: assert 4 == 2
-E        +  where 4 = len([{'action': 'export', 'created_at': '2026-11-29T06:38:30.430016Z', 'export_id': 'exp-12176dd61df0', 'file_rows': {'com...rt', 'created_at': '2026-11-29T06:38:30.858950Z', 'export_id': 'exp-21477a81adf9', 'file_rows': {'contact': 298}, ...}])
+E        +  where 4 = len([{'action': 'export', 'created_at': '2026-11-29T07:09:14.669225Z', 'export_id': 'exp-e101c76c545d', 'file_rows': {'com...rt', 'created_at': '2026-11-29T07:09:15.032285Z', 'export_id': 'exp-33f7ead1cd6f', 'file_rows': {'contact': 298}, ...}])
 
 tests\test_ac4_audit.py:150: AssertionError
 ___________________ test_no_duplicate_write_for_one_export ____________________
 
-audit_records = [{'action': 'export', 'created_at': '2026-11-29T06:38:30.430016Z', 'export_id': 'exp-12176dd61df0', 'file_rows': {'com...rt', 'created_at': '2026-11-29T06:38:30.858950Z', 'export_id': 'exp-21477a81adf9', 'file_rows': {'contact': 298}, ...}]
-full_export = ExportRun(job_id='5adf6eb9-8391-48ae-8522-541a9e12b0fc', export_id='exp-12176dd61df0', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+audit_records = [{'action': 'export', 'created_at': '2026-11-29T07:09:14.669225Z', 'export_id': 'exp-e101c76c545d', 'file_rows': {'com...rt', 'created_at': '2026-11-29T07:09:15.032285Z', 'export_id': 'exp-33f7ead1cd6f', 'file_rows': {'contact': 298}, ...}]
+full_export = ExportRun(job_id='5e681406-9374-4646-9828-86159fcd1780', export_id='exp-e101c76c545d', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
 
     def test_no_duplicate_write_for_one_export(audit_records, full_export):
         same = [r for r in audit_records if r["export_id"] == full_export.export_id]
 >       assert len(same) == 1
 E       AssertionError: assert 2 == 1
-E        +  where 2 = len([{'action': 'export', 'created_at': '2026-11-29T06:38:30.430016Z', 'export_id': 'exp-12176dd61df0', 'file_rows': {'com...', 'export_id': 'exp-12176dd61df0', 'file_rows': {'company': 100, 'contact': 298, 'interaction': 400, 'tag': 12}, ...}])
+E        +  where 2 = len([{'action': 'export', 'created_at': '2026-11-29T07:09:14.669225Z', 'export_id': 'exp-e101c76c545d', 'file_rows': {'com...', 'export_id': 'exp-e101c76c545d', 'file_rows': {'company': 100, 'contact': 298, 'interaction': 400, 'tag': 12}, ...}])
 
 tests\test_ac4_audit.py:161: AssertionError
 =========================== short test summary info ===========================
@@ -106,4 +106,4 @@ FAILED tests/test_ac4_audit.py::test_manager_export_audit_record - AssertionE...
 FAILED tests/test_ac4_audit.py::test_two_records_are_distinguishable - Assert...
 FAILED tests/test_ac4_audit.py::test_audit_is_read_through_the_log_interface
 FAILED tests/test_ac4_audit.py::test_no_duplicate_write_for_one_export - Asse...
-6 failed, 60 passed in 5.22s
+6 failed, 65 passed in 4.03s

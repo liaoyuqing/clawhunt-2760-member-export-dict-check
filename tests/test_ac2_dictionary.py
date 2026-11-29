@@ -96,9 +96,12 @@ def test_diff_reports_order_mismatch_separately():
     diff = compare_headers("tag", "xlsx", expected, actual)
     assert not diff.ok
     assert diff.missing == [] and diff.extra == []
-    assert diff.order_mismatch
-    assert diff.order_mismatch[0].startswith("position 1: dictionary=name file=created_at")
-    assert len(diff.order_mismatch) == 2
+    # Same field set, different sequence: both moved fields are reported, with
+    # the dictionary side and the file side named at each index.
+    assert diff.order_mismatch == [
+        "position 1: dictionary=name file=created_at",
+        "position 2: dictionary=created_at file=name",
+    ]
     summary = diff.summary()
     assert "order_mismatch (2)" in summary
     assert "dictionary=name file=created_at" in summary
@@ -129,3 +132,29 @@ def test_loader_strips_bom_so_header_is_clean(full_export):
         table = full_export.csv_table(object_name)
         assert table.header[0] == "id"
         assert not any(cell.startswith(chr(0xFEFF)) for cell in table.header)
+
+
+def test_order_mismatch_is_reported_even_when_a_column_is_missing():
+    """Dropping a column must not mask a reorder of the remaining ones."""
+    expected = ["id", "name", "phone", "created_at"]
+    actual = ["id", "created_at", "phone"]
+    diff = compare_headers("contact", "csv", expected, actual)
+    assert not diff.ok
+    assert diff.missing == ["name"]
+    assert diff.extra == []
+    # Reported positions are indices inside the shared sequence:
+    # shared_expected = [id, phone, created_at] vs shared_actual = [id, created_at, phone].
+    assert diff.order_mismatch == [
+        "position 1: dictionary=phone file=created_at",
+        "position 2: dictionary=created_at file=phone",
+    ]
+
+def test_diff_is_available_as_structured_data_not_only_text():
+    """A caller can assert on the four difference classes without parsing prose."""
+    diff = compare_headers("contact", "csv", ["id", "name", "phone"], ["id", "phone"])
+    payload = diff.as_dict()
+    assert payload["verdict"] == "FAIL"
+    assert payload["missing"] == ["name"]
+    assert payload["extra"] == []
+    assert payload["duplicate_columns"] == []
+    assert isinstance(payload["order_mismatch"], list)

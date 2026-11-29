@@ -5,6 +5,10 @@ opposite and more dangerous failure: the export shipping a field the dictionary
 does not sanction (typically an internal column such as a raw phone or a
 soft-delete marker). Set equality alone hides a third one: same fields, wrong
 order, which breaks any downstream reader that addresses columns by position.
+
+Order is judged on the fields the two sides share, so a file that drops one
+column AND reorders the rest reports both facts instead of hiding the reorder
+behind the missing/extra branch.
 """
 
 from __future__ import annotations
@@ -49,6 +53,25 @@ class HeaderDiff:
         ]
         return chr(10).join(lines)
 
+    def as_dict(self) -> dict[str, object]:
+        """Machine-readable diff: every difference class is always present.
+
+        A caller that only wants the offending names does not have to parse the
+        summary text, and an empty class is an empty list rather than a missing
+        key, so absence and "no difference" can never be confused.
+        """
+        return {
+            "object": self.object_name,
+            "format": self.fmt,
+            "verdict": self.verdict(),
+            "expected": list(self.expected),
+            "actual": list(self.actual),
+            "missing": list(self.missing),
+            "extra": list(self.extra),
+            "order_mismatch": list(self.order_mismatch),
+            "duplicate_columns": list(self.duplicate_columns),
+        }
+
     def verdict(self) -> str:
         return "PASS" if self.ok else "FAIL"
 
@@ -62,9 +85,12 @@ def compare_headers(
     shared_actual = [name for name in actual if name in expected]
     shared_expected = [name for name in expected if name in actual]
     order_mismatch: list[str] = []
-    if not missing and not extra and shared_actual != shared_expected:
-        # Same field set, different sequence: report the first divergent index
-        # plus every field whose position moved.
+    # Order is judged on the fields the two sides share, so a file that drops one
+    # column AND reorders the rest reports both, instead of hiding the reorder
+    # behind the missing/extra branch. A shifted window is a real defect even
+    # when the field set is merely a subset, because readers address columns by
+    # position. Reported positions are indices inside that shared sequence.
+    if shared_actual != shared_expected:
         for idx, (want, got) in enumerate(zip(shared_expected, shared_actual)):
             if want != got:
                 order_mismatch.append(
