@@ -1,12 +1,13 @@
-generated_at: 2026-11-29T07:08:22Z
+generated_at: 2026-11-29T07:31:09Z
 python: 3.11.9
 platform: Windows 10
 command: python -m pytest -q
-..................................FFF..................................  [100%]
+..................................FFF................................... [ 98%]
+.                                                                        [100%]
 ================================== FAILURES ===================================
 _______________ test_manager_phones_masked_in_middle_four[csv] ________________
 
-manager_export = ExportRun(job_id='ba50f1cc-392d-4fdf-bce5-5c12ac7095b7', export_id='exp-d551d49163d4', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+manager_export = ExportRun(job_id='4ff564b4-4c8c-4f3c-a59f-38e45af98407', export_id='exp-8f6e1ab92f4a', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
 baseline = {'companies': [Company(id='00000000-0000-0000-0000-0000000003e8', org_id='11111111-1111-4111-8111-111111111111', site_...术总监', phone='13800130125', email='contact0126@example.test', wechat='wx_demo_0126', is_primary=False, remark='')], ...}
 fmt = 'csv'
 
@@ -324,7 +325,7 @@ E         Use -v to get more diff
 tests\test_ac3_masking_soft_delete.py:44: AssertionError
 _______________ test_manager_phones_masked_in_middle_four[xlsx] _______________
 
-manager_export = ExportRun(job_id='ba50f1cc-392d-4fdf-bce5-5c12ac7095b7', export_id='exp-d551d49163d4', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+manager_export = ExportRun(job_id='4ff564b4-4c8c-4f3c-a59f-38e45af98407', export_id='exp-8f6e1ab92f4a', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
 baseline = {'companies': [Company(id='00000000-0000-0000-0000-0000000003e8', org_id='11111111-1111-4111-8111-111111111111', site_...术总监', phone='13800130125', email='contact0126@example.test', wechat='wx_demo_0126', is_primary=False, remark='')], ...}
 fmt = 'xlsx'
 
@@ -642,7 +643,7 @@ E         Use -v to get more diff
 tests\test_ac3_masking_soft_delete.py:44: AssertionError
 _____________ test_masked_values_keep_prefix_and_suffix_verbatim ______________
 
-manager_export = ExportRun(job_id='ba50f1cc-392d-4fdf-bce5-5c12ac7095b7', export_id='exp-d551d49163d4', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+manager_export = ExportRun(job_id='4ff564b4-4c8c-4f3c-a59f-38e45af98407', export_id='exp-8f6e1ab92f4a', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
 baseline = {'companies': [Company(id='00000000-0000-0000-0000-0000000003e8', org_id='11111111-1111-4111-8111-111111111111', site_...术总监', phone='13800130125', email='contact0126@example.test', wechat='wx_demo_0126', is_primary=False, remark='')], ...}
 
     def test_masked_values_keep_prefix_and_suffix_verbatim(manager_export, baseline):
@@ -663,4 +664,4 @@ tests\test_ac3_masking_soft_delete.py:55: AssertionError
 FAILED tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[csv]
 FAILED tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[xlsx]
 FAILED tests/test_ac3_masking_soft_delete.py::test_masked_values_keep_prefix_and_suffix_verbatim
-3 failed, 68 passed in 4.13s
+3 failed, 70 passed in 3.82s

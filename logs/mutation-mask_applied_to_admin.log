@@ -1,12 +1,13 @@
-generated_at: 2026-11-29T07:08:22Z
+generated_at: 2026-11-29T07:31:09Z
 python: 3.11.9
 platform: Windows 10
 command: python -m pytest -q
-.....................................FF........F.......................  [100%]
+.....................................FF........F........................ [ 98%]
+.                                                                        [100%]
 ================================== FAILURES ===================================
 _______________________ test_admin_export_is_not_masked _______________________
 
-full_export = ExportRun(job_id='8e8dc4db-5271-461b-82d4-af3ec84bd321', export_id='exp-cccc395727b2', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+full_export = ExportRun(job_id='acfc1268-22df-4f42-ad4d-f2e41b694e09', export_id='exp-93cc91e8b8b9', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
 baseline = {'companies': [Company(id='00000000-0000-0000-0000-0000000003e8', org_id='11111111-1111-4111-8111-111111111111', site_...术总监', phone='13800130125', email='contact0126@example.test', wechat='wx_demo_0126', is_primary=False, remark='')], ...}
 
     def test_admin_export_is_not_masked(full_export, baseline):
@@ -23,8 +24,8 @@ E         Use -v to get more diff
 tests\test_ac3_masking_soft_delete.py:65: AssertionError
 ____________ test_same_data_two_roles_differ_only_in_masked_column ____________
 
-full_export = ExportRun(job_id='8e8dc4db-5271-461b-82d4-af3ec84bd321', export_id='exp-cccc395727b2', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
-manager_export = ExportRun(job_id='cdb34280-7946-4765-8d31-aa3f76ed15aa', export_id='exp-905d9dde94de', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+full_export = ExportRun(job_id='acfc1268-22df-4f42-ad4d-f2e41b694e09', export_id='exp-93cc91e8b8b9', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+manager_export = ExportRun(job_id='74032b92-f79c-4b53-9484-6729747c90a0', export_id='exp-f77dc62c79eb', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
 
     def test_same_data_two_roles_differ_only_in_masked_column(full_export, manager_export):
         """Proves masking is a policy applied to one field, not a different data set."""
@@ -51,8 +52,8 @@ E         Use -v to get more diff
 tests\test_ac3_masking_soft_delete.py:84: AssertionError
 _________ test_manager_export_keeps_every_other_contact_field_intact __________
 
-full_export = ExportRun(job_id='8e8dc4db-5271-461b-82d4-af3ec84bd321', export_id='exp-cccc395727b2', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
-manager_export = ExportRun(job_id='cdb34280-7946-4765-8d31-aa3f76ed15aa', export_id='exp-905d9dde94de', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+full_export = ExportRun(job_id='acfc1268-22df-4f42-ad4d-f2e41b694e09', export_id='exp-93cc91e8b8b9', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+manager_export = ExportRun(job_id='74032b92-f79c-4b53-9484-6729747c90a0', export_id='exp-f77dc62c79eb', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
 
     def test_manager_export_keeps_every_other_contact_field_intact(full_export, manager_export):
         """Only the phone column may differ: same rows, same ids, same people."""
@@ -80,4 +81,4 @@ tests\test_ac3_masking_soft_delete.py:172: AssertionError
 FAILED tests/test_ac3_masking_soft_delete.py::test_admin_export_is_not_masked
 FAILED tests/test_ac3_masking_soft_delete.py::test_same_data_two_roles_differ_only_in_masked_column
 FAILED tests/test_ac3_masking_soft_delete.py::test_manager_export_keeps_every_other_contact_field_intact
-3 failed, 68 passed in 3.90s
+3 failed, 70 passed in 4.29s

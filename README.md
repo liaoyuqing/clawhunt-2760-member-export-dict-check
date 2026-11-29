@@ -24,11 +24,11 @@ python -m pytest -q
 预期输出（实测，见 `logs/pytest-clean.log`，末尾汇总行为）：
 
 ```
-71 passed in 8.68s
+73 passed in 3.34s
 ```
 
-每次运行耗时不同，判定标准是汇总行里的 `71 passed` 与退出码 0；本仓库 `logs/exit-codes.log` 记录了本次交付时的真实退出码。
-公开可访问性复核：把仓库归档（`https://codeload.github.com/<owner>/<repo>/tar.gz/refs/heads/main`）解包到空目录，在里面跑**同一条** `python -m pytest -q`，得到的汇总行仍是 `71 passed`——没有 `-m` 过滤、没有 skip，两次必须是同一个数字。`build_report.py` 在该目录同样 31/31，`run_matrix.py` 同样 survivors=0。
+每次运行耗时不同，判定标准是汇总行里的 `73 passed` 与退出码 0；本仓库 `logs/exit-codes.log` 记录了本次交付时的真实退出码。
+公开可访问性复核：把仓库归档（`https://codeload.github.com/<owner>/<repo>/tar.gz/refs/heads/main`）解包到空目录，在里面跑**同一条** `python -m pytest -q`，得到的汇总行仍是 `73 passed`——没有 `-m` 过滤、没有 skip，两次必须是同一个数字。`build_report.py` 在该目录同样 31/31，`run_matrix.py` 同样 survivors=0。
 
 
 再生成运行报告与全部证据：
@@ -62,7 +62,7 @@ exportkit/      导出比对工具函数（本次交付物之一）
   mask.py       手机号三段式脱敏校验，窗口与掩码字符读自字典
   audit.py      审计记录逐字段核对
 fixtures/       data_dictionary_v1.json（数据字典 v1.0）
-tests/          71 条用例：4 个 AC 文件 59 条 + 可复现性 8 条 + 密钥卫生 4 条
+tests/          73 条用例：4 个 AC 文件 59 条 + 可复现性 8 条 + 密钥卫生 4 条 + 导出安全 2 条
 mutations/      缺陷注入插件，仅用于证明用例会变红
 scripts/        build_report.py / run_matrix.py
 logs/           真实 stdout、退出码、变异矩阵、AC 证据 JSON
@@ -128,6 +128,14 @@ reports/        run-report.md（运行报告，本次交付物之一）
 
 因此「配置只从环境变量读」不是正文里的一句话，而是 `pytest` 会替我们检查的事实；同理，谁往仓库里粘一个真令牌，下一次 `pytest -q` 就会红。
 
+## 4.3 导出安全：单元格不能被当成公式执行
+
+导出会把用户可编辑的文本原样写进 CSV 与 xlsx。以 `=`、`+`、`-`、`@` 开头的单元格会被 Excel 与多数表格导入器当作公式执行，管道形式（`=cmd|' /c calc'!A0`）在打开文件时直接起一个 shell 命令——JSON 接口再安全也挡不住这条路径。
+
+`app/service.py` 的写出路径统一经 `_cell()` → `_defuse()`：字符串单元格若首个非空格字符属于上述四类（含 tab、回车前导），前置一个单引号，文字内容保持可读但不再被当作公式；`None`、整数、浮点与布尔按原样输出，数值列不会因此变成文本。CSV 与 xlsx 共用同一转换，两种格式都覆盖。`tests/test_export_safety.py`（marker `safety`，2 条）为此变红：一条断言注入载荷导出后以单引号开头、载荷本体仍可读，另一条断言 `张三`、`123`、空值不被改动。
+
+CSV 的编码本身就是 UTF-8 BOM（`encoding="utf-8-sig"`，`app/service.py`），读取端用 `utf-8-sig` 解码，因此 BOM 既已写出也被断言（`test_reverse_control_bom_is_actually_present` 直接比对文件头三个字节）。
+
 ## 5 出厂前的反向对照：注入缺陷必须让用例变红
 
 全绿只证明「没崩」，不证明「能抓」。`mutations/apply.py` 以 pytest 插件形式注入 10 个产品缺陷，`scripts/run_matrix.py` 逐个跑一遍，结果（见 `logs/mutation-matrix.log`）：
@@ -136,9 +144,9 @@ reports/        run-report.md（运行报告，本次交付物之一）
 no_soft_delete_filter        8 tests fail
 mask_wrong_window            3 tests fail
 mask_collapsed               3 tests fail
-mask_applied_to_admin        2 tests fail
+mask_applied_to_admin        3 tests fail
 csv_without_bom              1 test fails
-xlsx_drops_last_row          8 tests fail
+xlsx_drops_last_row          10 tests fail
 contact_column_reordered     3 tests fail
 internal_column_exported     3 tests fail
 audit_duplicate_write        6 tests fail

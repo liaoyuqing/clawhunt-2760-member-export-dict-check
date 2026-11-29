@@ -115,6 +115,27 @@ def mask_phone(phone: str) -> str:
     return phone[:start] + PHONE_MASK + phone[stop:]
 
 
+FORMULA_LEAD_CHARS = ("=", "+", "-", "@", "\t", "\r")
+
+
+def _defuse(text: str) -> str:
+    """Neutralise spreadsheet formula injection in a text cell.
+
+    A cell whose first non-space character is one of = + - @ (or a control lead
+    such as tab/carriage return) is treated as a formula by Excel and by most
+    spreadsheet importers, including the pipe trick that runs a shell command.
+    Prefixing a single quote keeps the visible text intact while forcing the
+    importer to read the cell as a literal. Numeric and empty values are left
+    untouched so a numeric column never turns into text.
+    """
+    stripped = text.lstrip(" ")
+    if not stripped:
+        return text
+    if stripped[0] in FORMULA_LEAD_CHARS:
+        return "'" + text
+    return text
+
+
 def _cell(value: Any) -> str:
     """Canonical string form for one cell, identical for CSV and xlsx."""
     if value is None:
@@ -123,7 +144,9 @@ def _cell(value: Any) -> str:
         return "true" if value else "false"
     if isinstance(value, datetime):
         return value.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    return str(value)
+    if isinstance(value, (int, float)):
+        return str(value)
+    return _defuse(str(value))
 
 
 def live_rows(object_name: str, data: dict[str, Any]) -> list[dict[str, Any]]:
