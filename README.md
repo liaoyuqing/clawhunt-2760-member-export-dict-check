@@ -24,10 +24,10 @@ python -m pytest -q
 预期输出（实测，见 `logs/pytest-clean.log`，末尾汇总行为）：
 
 ```
-50 passed in 0.78s
+58 passed in 3.33s
 ```
 
-每次运行耗时不同，判定标准是汇总行里的 `50 passed` 与退出码 0；本仓库 `logs/exit-codes.log` 记录了本次交付时的真实退出码。
+每次运行耗时不同，判定标准是汇总行里的 `58 passed` 与退出码 0；本仓库 `logs/exit-codes.log` 记录了本次交付时的真实退出码。
 
 再生成运行报告与全部证据：
 
@@ -60,7 +60,7 @@ exportkit/      导出比对工具函数（本次交付物之一）
   mask.py       手机号三段式脱敏校验
   audit.py      审计记录逐字段核对
 fixtures/       data_dictionary_v1.json（数据字典 v1.0）
-tests/          50 条用例，按 AC 分 4 个文件
+tests/          58 条用例：4 个 AC 文件 50 条 + 可复现性 8 条
 mutations/      缺陷注入插件，仅用于证明用例会变红
 scripts/        build_report.py / run_matrix.py
 logs/           真实 stdout、退出码、变异矩阵、AC 证据 JSON
@@ -77,7 +77,9 @@ reports/        run-report.md（运行报告，本次交付物之一）
 | AC3 非管理员手机号脱敏、软删除不出现 | `tests/test_ac3_masking_soft_delete.py` | 12 | 中间 4 位（第 4–7 位）为星号且前 3 位与后 4 位与原值一致；管理员导出不脱敏；两角色导出仅 phone 列不同；软删除的 2 条在全部 8 个文件中按 id/手机/邮箱/微信/姓名都检索不到；越权导出返回 403 |
 | AC4 两次导出对应 2 条审计记录 | `tests/test_ac4_audit.py` | 9 | 恰 2 条；每条的操作人/角色/范围/文件行数与该次真实产物一致；时间戳晚于请求；通过审计接口读取而非查库；同一导出不重复写 |
 
-四类合计 50 条（11 + 18 + 12 + 9），每条都带 `ac1`/`ac2`/`ac3`/`ac4` 标记，可按 `-m ac3` 单独执行。
+四类合计 50 条（11 + 18 + 12 + 9），全部带 `ac1`/`ac2`/`ac3`/`ac4` 标记，可按 `-m ac3` 单独执行。
+
+另有 `tests/test_reproducibility.py` 8 条（标记 `repro`），专门回答「凭什么叫别人也能得到同样的数字」：场景由 `app/store.py::build_baseline()` 按常量生成——UUID 由整数推导、基准时间戳固定为 `BASE_TIME`、遍历有序，源码里没有 `random` 模块也没有时钟读取；`fixtures/baseline_manifest.json` 把这些常量写成机器可读的清单，`test_scenario_construction_has_no_randomness_or_clock_reads` 直接扫源码守住这条，`test_two_independent_instances_produce_byte_identical_files` 跑两遍导出并逐字节比对产物。
 
 ## 4 三个容易假通过的点，以及本工程怎么处理
 
@@ -92,19 +94,38 @@ reports/        run-report.md（运行报告，本次交付物之一）
 同理，脱敏只断言「含星号」会漏掉三种错误实现（整串替换成 `***`、隐藏了错误的位置、前后段被一并改动）。`exportkit/mask.py` 同时断言长度、中间 4 位、前缀、后缀与星号个数，
 `test_reverse_control_weak_assertion_would_pass_a_broken_mask` 用 4 种错误实现反向验证这套断言不是空的。
 
+## 4.1 场景数据从哪来：生成，不是快照
+
+`app/store.py` 的 `build_baseline()` 不读数据库、不读 fixture 文件、不读环境变量，只用常量构造：`BASE_TIME = datetime(2026, 11, 2, 9, 0, tzinfo=timezone.utc)`、`_uuid(n) = str(uuid.UUID(int=n))`、固定条数的有序循环。因此同一份代码在任何机器、任何时间、任何进程里都得到同一批行与同一批字节。
+
+`fixtures/baseline_manifest.json` 把这件事写成可核对的清单：
+
+```json
+{
+  "generator": "app/store.py::build_baseline",
+  "random_seed_required": false,
+  "base_time": "2026-11-02T09:00:00+00:00",
+  "table_rows": {"company": 100, "contact": 300, "tag": 12, "interaction": 400},
+  "soft_deleted_contacts": 2,
+  "export_rows": {"company": 100, "contact": 298, "tag": 12, "interaction": 400}
+}
+```
+
+`tests/test_reproducibility.py` 用 8 条用例把这层关系钉住：常量与清单一致、清单与实际生成一致、源码里没有 `random` / `datetime.now` / `time.time`、两次独立导出逐字节相同、接口返回的行数确实由场景推导而不是写死。
+
 ## 5 出厂前的反向对照：注入缺陷必须让用例变红
 
 全绿只证明「没崩」，不证明「能抓」。`mutations/apply.py` 以 pytest 插件形式注入 10 个产品缺陷，`scripts/run_matrix.py` 逐个跑一遍，结果（见 `logs/mutation-matrix.log`）：
 
 ```
-no_soft_delete_filter        7 tests fail
-mask_wrong_window            3 tests fail
-mask_collapsed               3 tests fail
-mask_applied_to_admin        2 tests fail
+no_soft_delete_filter        9 tests fail
+mask_wrong_window            4 tests fail
+mask_collapsed               4 tests fail
+mask_applied_to_admin        3 tests fail
 csv_without_bom              1 test fails
 xlsx_drops_last_row          6 tests fail
 contact_column_reordered     3 tests fail
-internal_column_exported     3 tests fail
+internal_column_exported     4 tests fail
 audit_duplicate_write        6 tests fail
 audit_planned_row_count      4 tests fail
 ```

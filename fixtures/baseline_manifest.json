@@ -1,0 +1,24 @@
+{
+  "generator": "app/store.py::build_baseline",
+  "description": "Deterministic baseline scenario: fixed UUIDs derived from integers, one fixed base timestamp, ordered loops. No random seed and no clock reads are involved.",
+  "random_seed_required": false,
+  "base_time": "2026-11-02T09:00:00+00:00",
+  "table_rows": {
+    "company": 100,
+    "contact": 300,
+    "tag": 12,
+    "interaction": 400
+  },
+  "soft_deleted_contacts": 2,
+  "export_rows": {
+    "company": 100,
+    "contact": 298,
+    "tag": 12,
+    "interaction": 400
+  },
+  "notes": [
+    "table_rows is what a naive count(*) sees; export_rows is what the export contract returns",
+    "the difference of 2 on contacts is exactly the soft-deleted rows",
+    "tests/test_reproducibility.py regenerates this comparison on every run"
+  ]
+}

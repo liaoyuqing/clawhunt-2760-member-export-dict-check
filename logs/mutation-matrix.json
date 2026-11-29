@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-29T05:41:50Z",
+  "generated_at": "2026-11-29T05:52:28Z",
   "clean_exit_code": 0,
   "clean_counts": {
-    "passed": 50,
+    "passed": 58,
     "failed": 0,
     "error": 0,
     "skipped": 0
@@ -11,7 +11,7 @@
     {
       "mutation": "no_soft_delete_filter",
       "exit_code": 1,
-      "failed": 7,
+      "failed": 9,
       "tests": [
         "tests/test_ac1_row_counts.py::test_expected_volumes_for_the_baseline_scenario",
         "tests/test_ac3_masking_soft_delete.py::test_contact_count_is_two_short_of_the_table",
@@ -19,36 +19,41 @@
         "tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[xlsx]",
         "tests/test_ac3_masking_soft_delete.py::test_soft_deleted_contacts_absent_from_contact_file",
         "tests/test_ac3_masking_soft_delete.py::test_soft_deleted_contacts_absent_from_every_file",
-        "tests/test_ac4_audit.py::test_two_records_are_distinguishable"
+        "tests/test_ac4_audit.py::test_two_records_are_distinguishable",
+        "tests/test_reproducibility.py::test_export_rows_are_derived_from_the_scenario[contact]",
+        "tests/test_reproducibility.py::test_two_independent_instances_produce_byte_identical_files"
       ]
     },
     {
       "mutation": "mask_wrong_window",
       "exit_code": 1,
-      "failed": 3,
+      "failed": 4,
       "tests": [
         "tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[csv]",
         "tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[xlsx]",
-        "tests/test_ac3_masking_soft_delete.py::test_masked_values_keep_prefix_and_suffix_verbatim"
+        "tests/test_ac3_masking_soft_delete.py::test_masked_values_keep_prefix_and_suffix_verbatim",
+        "tests/test_reproducibility.py::test_two_independent_instances_produce_byte_identical_files"
       ]
     },
     {
       "mutation": "mask_collapsed",
       "exit_code": 1,
-      "failed": 3,
+      "failed": 4,
       "tests": [
         "tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[csv]",
         "tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[xlsx]",
-        "tests/test_ac3_masking_soft_delete.py::test_masked_values_keep_prefix_and_suffix_verbatim"
+        "tests/test_ac3_masking_soft_delete.py::test_masked_values_keep_prefix_and_suffix_verbatim",
+        "tests/test_reproducibility.py::test_two_independent_instances_produce_byte_identical_files"
       ]
     },
     {
       "mutation": "mask_applied_to_admin",
       "exit_code": 1,
-      "failed": 2,
+      "failed": 3,
       "tests": [
         "tests/test_ac3_masking_soft_delete.py::test_admin_export_is_not_masked",
-        "tests/test_ac3_masking_soft_delete.py::test_same_data_two_roles_differ_only_in_masked_column"
+        "tests/test_ac3_masking_soft_delete.py::test_same_data_two_roles_differ_only_in_masked_column",
+        "tests/test_reproducibility.py::test_two_independent_instances_produce_byte_identical_files"
       ]
     },
     {
@@ -85,11 +90,12 @@
     {
       "mutation": "internal_column_exported",
       "exit_code": 1,
-      "failed": 3,
+      "failed": 4,
       "tests": [
         "tests/test_ac2_dictionary.py::test_header_matches_dictionary[csv-contact]",
         "tests/test_ac2_dictionary.py::test_header_matches_dictionary[xlsx-contact]",
-        "tests/test_ac2_dictionary.py::test_header_order_matches_dictionary_exactly"
+        "tests/test_ac2_dictionary.py::test_header_order_matches_dictionary_exactly",
+        "tests/test_reproducibility.py::test_two_independent_instances_produce_byte_identical_files"
       ]
     },
     {

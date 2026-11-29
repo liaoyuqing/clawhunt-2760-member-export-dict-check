@@ -1,11 +1,11 @@
 mutation                       exit  failed  first failing test
-no_soft_delete_filter             1       7  tests/test_ac1_row_counts.py::test_expected_volumes_for_the_baseline_scenario
-mask_wrong_window                 1       3  tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[csv]
-mask_collapsed                    1       3  tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[csv]
-mask_applied_to_admin             1       2  tests/test_ac3_masking_soft_delete.py::test_admin_export_is_not_masked
+no_soft_delete_filter             1       9  tests/test_ac1_row_counts.py::test_expected_volumes_for_the_baseline_scenario
+mask_wrong_window                 1       4  tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[csv]
+mask_collapsed                    1       4  tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[csv]
+mask_applied_to_admin             1       3  tests/test_ac3_masking_soft_delete.py::test_admin_export_is_not_masked
 csv_without_bom                   1       1  tests/test_ac1_row_counts.py::test_reverse_control_bom_is_actually_present
 xlsx_drops_last_row               1       6  tests/test_ac1_row_counts.py::test_csv_and_xlsx_agree_record_by_record
 contact_column_reordered          1       3  tests/test_ac2_dictionary.py::test_header_matches_dictionary[csv-contact]
-internal_column_exported          1       3  tests/test_ac2_dictionary.py::test_header_matches_dictionary[csv-contact]
+internal_column_exported          1       4  tests/test_ac2_dictionary.py::test_header_matches_dictionary[csv-contact]
 audit_duplicate_write             1       6  tests/test_ac4_audit.py::test_admin_export_audit_record
 audit_planned_row_count           1       4  tests/test_ac4_audit.py::test_admin_export_audit_record

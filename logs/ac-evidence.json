@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T05:40:56Z",
+  "generated_at": "2026-11-29T05:52:27Z",
   "python": "3.11.9",
   "scenario": {
     "companies": 100,
@@ -183,7 +183,7 @@
   ],
   "audit_records": [
     {
-      "id": "736c3557-827f-43f0-8b1b-dc8f9a957396",
+      "id": "0a672415-533e-4bde-bf54-7f32067198bb",
       "action": "export",
       "operator": "admin@member-space.test",
       "operator_role": "org_admin",
@@ -205,12 +205,12 @@
         "interaction": 400
       },
       "row_count": 810,
-      "export_id": "exp-60e7b4be1b7d",
+      "export_id": "exp-230282329531",
       "status": "succeeded",
-      "created_at": "2026-11-29T05:40:56.767308Z"
+      "created_at": "2026-11-29T05:52:27.870458Z"
     },
     {
-      "id": "80f591db-15e4-4428-a363-b3a51ab1fdbe",
+      "id": "660951e9-058a-4838-9c3e-db54bf3402d8",
       "action": "export",
       "operator": "manager@member-space.test",
       "operator_role": "member_manager",
@@ -226,9 +226,9 @@
         "contact": 298
       },
       "row_count": 298,
-      "export_id": "exp-238fcc59dfeb",
+      "export_id": "exp-a956b12d4634",
       "status": "succeeded",
-      "created_at": "2026-11-29T05:40:56.970044Z"
+      "created_at": "2026-11-29T05:52:28.047826Z"
     }
   ],
   "states": [

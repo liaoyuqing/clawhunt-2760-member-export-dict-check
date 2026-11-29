@@ -1,5 +1,5 @@
 clean_exit_code=0
-clean_passed=50
+clean_passed=58
 clean_failed=0
 mutations=10
 mutations_caught=10

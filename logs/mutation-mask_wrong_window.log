@@ -1,12 +1,12 @@
-generated_at: 2026-11-29T05:41:50Z
+generated_at: 2026-11-29T05:52:28Z
 python: 3.11.9
 platform: Windows 10
 command: python -m pytest -q
-..............................FFF.................                       [100%]
+..............................FFF....................F....               [100%]
 ================================== FAILURES ===================================
 _______________ test_manager_phones_masked_in_middle_four[csv] ________________
 
-manager_export = ExportRun(job_id='591991ad-4bd1-45dd-9cbf-56f0040b955f', export_id='exp-db495aa35eb9', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+manager_export = ExportRun(job_id='df4811b1-9055-4523-b6eb-02e3d030c50d', export_id='exp-663fa1c4da0c', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
 baseline = {'companies': [Company(id='00000000-0000-0000-0000-0000000003e8', org_id='11111111-1111-4111-8111-111111111111', site_...术总监', phone='13800130125', email='contact0126@example.test', wechat='wx_demo_0126', is_primary=False, remark='')], ...}
 fmt = 'csv'
 
@@ -324,7 +324,7 @@ E         Use -v to get more diff
 tests\test_ac3_masking_soft_delete.py:41: AssertionError
 _______________ test_manager_phones_masked_in_middle_four[xlsx] _______________
 
-manager_export = ExportRun(job_id='591991ad-4bd1-45dd-9cbf-56f0040b955f', export_id='exp-db495aa35eb9', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+manager_export = ExportRun(job_id='df4811b1-9055-4523-b6eb-02e3d030c50d', export_id='exp-663fa1c4da0c', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
 baseline = {'companies': [Company(id='00000000-0000-0000-0000-0000000003e8', org_id='11111111-1111-4111-8111-111111111111', site_...术总监', phone='13800130125', email='contact0126@example.test', wechat='wx_demo_0126', is_primary=False, remark='')], ...}
 fmt = 'xlsx'
 
@@ -642,7 +642,7 @@ E         Use -v to get more diff
 tests\test_ac3_masking_soft_delete.py:41: AssertionError
 _____________ test_masked_values_keep_prefix_and_suffix_verbatim ______________
 
-manager_export = ExportRun(job_id='591991ad-4bd1-45dd-9cbf-56f0040b955f', export_id='exp-db495aa35eb9', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+manager_export = ExportRun(job_id='df4811b1-9055-4523-b6eb-02e3d030c50d', export_id='exp-663fa1c4da0c', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
 baseline = {'companies': [Company(id='00000000-0000-0000-0000-0000000003e8', org_id='11111111-1111-4111-8111-111111111111', site_...术总监', phone='13800130125', email='contact0126@example.test', wechat='wx_demo_0126', is_primary=False, remark='')], ...}
 
     def test_masked_values_keep_prefix_and_suffix_verbatim(manager_export, baseline):
@@ -659,8 +659,43 @@ E             - ****
 E             + 0013
 
 tests\test_ac3_masking_soft_delete.py:52: AssertionError
+_________ test_two_independent_instances_produce_byte_identical_files _________
+
+client = <httpx.Client object at 0x0000027CFED05ED0>
+admin_headers = {'Authorization': 'Bearer admin@member-space.test'}
+
+    def test_two_independent_instances_produce_byte_identical_files(client, admin_headers):
+        """Run the whole export twice and compare the bytes, not just the row counts."""
+        payloads = []
+        for _ in range(2):
+            started = client.post("/admin/export", json={"scope": "all"}, headers=admin_headers)
+            assert started.status_code == 200, started.text
+            job_id = started.json()["job_id"]
+            body = poll_until_done(client, job_id)
+            files = {}
+            for entry in body["files"]:
+                downloaded = client.get(
+                    "/admin/export/" + job_id + "/files/" + entry["filename"]
+                )
+                assert downloaded.status_code == 200
+                files[entry["filename"]] = downloaded.content
+            payloads.append((body["row_counts"], files))
+        first_counts, first_files = payloads[0]
+        second_counts, second_files = payloads[1]
+        assert first_counts == second_counts
+        assert sorted(first_files) == sorted(second_files)
+        for name in sorted(first_files):
+>           assert first_files[name] == second_files[name], name + " differs between runs"
+E           AssertionError: company.xlsx differs between runs
+E           assert b'PK\x03\x04\...0\x00\x00\x00' == b'PK\x03\x04\...0\x00\x00\x00'
+E             
+E             At index 209 diff: b'\x01' != b'\x00'
+E             Use -v to get more diff
+
+tests\test_reproducibility.py:84: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[csv]
 FAILED tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[xlsx]
 FAILED tests/test_ac3_masking_soft_delete.py::test_masked_values_keep_prefix_and_suffix_verbatim
-3 failed, 47 passed in 1.30s
+FAILED tests/test_reproducibility.py::test_two_independent_instances_produce_byte_identical_files
+4 failed, 54 passed in 3.87s
