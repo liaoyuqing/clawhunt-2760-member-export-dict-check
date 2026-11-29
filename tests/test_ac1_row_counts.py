@@ -68,6 +68,42 @@ def test_csv_and_xlsx_agree_record_by_record(full_export):
             assert csv_row == xlsx_row, "row %d differs in %s" % (idx + 2, object_name)
 
 
+def test_every_file_row_count_equals_the_statistics_endpoint(client, admin_headers, full_export):
+    """The literal AC1 sentence, checked per file rather than only in aggregate.
+
+    Four numbers are compared for each object: the statistics endpoint, the
+    per-file row count recorded on the job, the CSV body, and the xlsx body.
+    A failure names the object and which of the four disagreed, so the report
+    says where the mismatch is instead of only that something is off.
+    """
+    statistics = client.get("/api/v1/export/statistics?scope=all", headers=admin_headers)
+    assert statistics.status_code == 200, statistics.text
+    api_counts = statistics.json()["counts"]
+    job_rows = {entry["object"]: entry["rows"] for entry in full_export.job["files"]}
+
+    disagreements = []
+    for object_name in OBJECTS:
+        from_api = api_counts[object_name]
+        from_job = job_rows[object_name]
+        from_csv = full_export.csv_table(object_name).row_count
+        from_xlsx = full_export.xlsx_table(object_name).row_count
+        if not (from_api == from_job == from_csv == from_xlsx):
+            disagreements.append(
+                "%s: statistics=%d job=%d csv=%d xlsx=%d"
+                % (object_name, from_api, from_job, from_csv, from_xlsx)
+            )
+    assert disagreements == [], chr(10).join(disagreements)
+
+
+def test_csv_data_rows_exclude_the_header_on_every_object(full_export):
+    """Header is not a data row; an off-by-one here is the classic AC1 slip."""
+    for object_name in OBJECTS:
+        table = full_export.csv_table(object_name)
+        assert table.row_count == len(table.records)
+        assert table.physical_lines == table.row_count + 1 + sum(
+            1 for row in table.records if chr(10) in "".join(row)
+        ), object_name
+
 def test_expected_volumes_for_the_baseline_scenario(full_export, baseline):
     counts = full_export.row_counts_from_files()
     assert counts["company"] == len(baseline["companies"])

@@ -178,7 +178,8 @@ def manager_export(client) -> ExportRun:
 
 
 @pytest.fixture(scope="session")
-def audit_records(client, admin_headers) -> list[dict[str, Any]]:
+def audit_records(client, admin_headers, full_export, manager_export) -> list[dict[str, Any]]:
+    """Read after both exports have finished, so this fixture never precedes them."""
     response = client.get("/api/v1/audit/logs?action=export", headers=admin_headers)
     assert response.status_code == 200, response.text
     return response.json()["items"]

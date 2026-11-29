@@ -24,11 +24,11 @@ python -m pytest -q
 预期输出（实测，见 `logs/pytest-clean.log`，末尾汇总行为）：
 
 ```
-58 passed in 3.34s
+66 passed in 3.43s
 ```
 
-每次运行耗时不同，判定标准是汇总行里的 `58 passed` 与退出码 0；本仓库 `logs/exit-codes.log` 记录了本次交付时的真实退出码。
-公开可访问性复核：把仓库归档（`https://codeload.github.com/<owner>/<repo>/tar.gz/refs/heads/main`）解包到空目录，在里面跑**同一条** `python -m pytest -q`，得到的汇总行仍是 `58 passed`——没有 `-m` 过滤、没有 skip，两次必须是同一个数字。`build_report.py` 在该目录同样 31/31，`run_matrix.py` 同样 survivors=0。
+每次运行耗时不同，判定标准是汇总行里的 `66 passed` 与退出码 0；本仓库 `logs/exit-codes.log` 记录了本次交付时的真实退出码。
+公开可访问性复核：把仓库归档（`https://codeload.github.com/<owner>/<repo>/tar.gz/refs/heads/main`）解包到空目录，在里面跑**同一条** `python -m pytest -q`，得到的汇总行仍是 `66 passed`——没有 `-m` 过滤、没有 skip，两次必须是同一个数字。`build_report.py` 在该目录同样 31/31，`run_matrix.py` 同样 survivors=0。
 
 
 再生成运行报告与全部证据：
@@ -62,7 +62,7 @@ exportkit/      导出比对工具函数（本次交付物之一）
   mask.py       手机号三段式脱敏校验
   audit.py      审计记录逐字段核对
 fixtures/       data_dictionary_v1.json（数据字典 v1.0）
-tests/          58 条用例：4 个 AC 文件 50 条 + 可复现性 8 条
+tests/          66 条用例：4 个 AC 文件 54 条 + 可复现性 8 条 + 密钥卫生 4 条
 mutations/      缺陷注入插件，仅用于证明用例会变红
 scripts/        build_report.py / run_matrix.py
 logs/           真实 stdout、退出码、变异矩阵、AC 证据 JSON
@@ -74,12 +74,12 @@ reports/        run-report.md（运行报告，本次交付物之一）
 
 | AC | 文件 | 用例数 | 断言要点 |
 | --- | --- | --- | --- |
-| AC1 4 个文件行数与接口统计逐一相等 | `tests/test_ac1_row_counts.py` | 11 | 每对象三方对账（接口统计 / CSV / xlsx）；CSV 与 xlsx 逐行逐列一致；作业汇总行数取自真实字节；解析自检；两个反向对照证明 BOM 与引号内换行确实存在于本数据集 |
+| AC1 4 个文件行数与接口统计逐一相等 | `tests/test_ac1_row_counts.py` | 13 | 每对象三方对账（接口统计 / CSV / xlsx）；CSV 与 xlsx 逐行逐列一致；作业汇总行数取自真实字节；解析自检；两个反向对照证明 BOM 与引号内换行确实存在于本数据集 |
 | AC2 表头与字典比对无差异，差异时输出缺失与多余字段 | `tests/test_ac2_dictionary.py` | 18 | 8 个文件逐一比对字典；顺序敏感；missing / extra / order_mismatch / duplicate_columns 四类差异各自有用例；断言异常信息里带具体字段名 |
 | AC3 非管理员手机号脱敏、软删除不出现 | `tests/test_ac3_masking_soft_delete.py` | 12 | 中间 4 位（第 4–7 位）为星号且前 3 位与后 4 位与原值一致；管理员导出不脱敏；两角色导出仅 phone 列不同；软删除的 2 条在全部 8 个文件中按 id/手机/邮箱/微信/姓名都检索不到；越权导出返回 403 |
-| AC4 两次导出对应 2 条审计记录 | `tests/test_ac4_audit.py` | 9 | 恰 2 条；每条的操作人/角色/范围/文件行数与该次真实产物一致；时间戳晚于请求；通过审计接口读取而非查库；同一导出不重复写 |
+| AC4 两次导出对应 2 条审计记录 | `tests/test_ac4_audit.py` | 11 | 恰 2 条；每条的操作人/角色/范围/文件行数与该次真实产物一致；时间戳晚于请求；通过审计接口读取而非查库；同一导出不重复写 |
 
-四类合计 50 条（11 + 18 + 12 + 9），全部带 `ac1`/`ac2`/`ac3`/`ac4` 标记，可按 `-m ac3` 单独执行。
+四类合计 54 条（13 + 18 + 12 + 11），全部带 `ac1`/`ac2`/`ac3`/`ac4` 标记，可按 `-m ac3` 单独执行。
 
 另有 `tests/test_reproducibility.py` 8 条（标记 `repro`），专门回答「凭什么叫别人也能得到同样的数字」：场景由 `app/store.py::build_baseline()` 按常量生成——UUID 由整数推导、基准时间戳固定为 `BASE_TIME`、遍历有序，源码里没有 `random` 模块也没有时钟读取；`fixtures/baseline_manifest.json` 把这些常量写成机器可读的清单，`test_scenario_construction_has_no_randomness_or_clock_reads` 直接扫源码守住这条，`test_two_independent_instances_produce_byte_identical_files` 跑两遍导出并逐字节比对产物。
 
@@ -115,21 +115,34 @@ reports/        run-report.md（运行报告，本次交付物之一）
 
 `tests/test_reproducibility.py` 用 8 条用例把这层关系钉住：常量与清单一致、清单与实际生成一致、源码里没有 `random` / `datetime.now` / `time.time`、两次独立导出逐字节相同、接口返回的行数确实由场景推导而不是写死。
 
+## 4.2 密钥与配置卫生，也进用例
+
+两条容易被当成口头承诺的规矩，这里都有会变红的用例守着（`tests/test_secrets_hygiene.py`，marker `hygiene`，4 条）：
+
+| 用例 | 守什么 |
+| --- | --- |
+| `test_repository_carries_no_secret_literals` | 扫描仓库里每个文件，命中平台令牌、GitHub 令牌、云厂商密钥 ID、私钥块、IM 令牌、被赋值的 password/secret 就失败 |
+| `test_conftest_credentials_are_account_identifiers_not_secrets` | 用例里出现的串是 IAM 桩的**账号标识**（`xxx@member-space.test`），不是口令；它们与 `store.ACCOUNTS` 一一对应 |
+| `test_settings_come_from_the_environment_only` | `app/config.py` 每一行赋值都必须来自 `os.environ.get()`，不允许写死默认配置 |
+| `test_environment_overrides_are_honoured` | 设了环境变量就必须生效（改 `MEMBER_EXPORT_PHONE_PREFIX` 后重载模块，值随之变化） |
+
+因此「配置只从环境变量读」不是正文里的一句话，而是 `pytest` 会替我们检查的事实；同理，谁往仓库里粘一个真令牌，下一次 `pytest -q` 就会红。
+
 ## 5 出厂前的反向对照：注入缺陷必须让用例变红
 
 全绿只证明「没崩」，不证明「能抓」。`mutations/apply.py` 以 pytest 插件形式注入 10 个产品缺陷，`scripts/run_matrix.py` 逐个跑一遍，结果（见 `logs/mutation-matrix.log`）：
 
 ```
-no_soft_delete_filter        9 tests fail
-mask_wrong_window            4 tests fail
-mask_collapsed               4 tests fail
-mask_applied_to_admin        3 tests fail
+no_soft_delete_filter        8 tests fail
+mask_wrong_window            3 tests fail
+mask_collapsed               3 tests fail
+mask_applied_to_admin        2 tests fail
 csv_without_bom              1 test fails
-xlsx_drops_last_row          6 tests fail
+xlsx_drops_last_row          8 tests fail
 contact_column_reordered     3 tests fail
-internal_column_exported     4 tests fail
+internal_column_exported     3 tests fail
 audit_duplicate_write        6 tests fail
-audit_planned_row_count      4 tests fail
+audit_planned_row_count      5 tests fail
 ```
 
 10/10 全部被抓，存活 0。每个缺陷对应的失败用例清单在 `logs/mutation-matrix.json`。

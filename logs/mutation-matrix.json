@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-29T06:25:58Z",
+  "generated_at": "2026-11-29T06:37:39Z",
   "clean_exit_code": 0,
   "clean_counts": {
-    "passed": 58,
+    "passed": 66,
     "failed": 0,
     "error": 0,
     "skipped": 0
@@ -63,14 +63,16 @@
     {
       "mutation": "xlsx_drops_last_row",
       "exit_code": 1,
-      "failed": 6,
+      "failed": 8,
       "tests": [
         "tests/test_ac1_row_counts.py::test_csv_and_xlsx_agree_record_by_record",
+        "tests/test_ac1_row_counts.py::test_every_file_row_count_equals_the_statistics_endpoint",
         "tests/test_ac1_row_counts.py::test_row_count_matches_statistics_per_object[company]",
         "tests/test_ac1_row_counts.py::test_row_count_matches_statistics_per_object[contact]",
         "tests/test_ac1_row_counts.py::test_row_count_matches_statistics_per_object[interaction]",
         "tests/test_ac1_row_counts.py::test_row_count_matches_statistics_per_object[tag]",
-        "tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[xlsx]"
+        "tests/test_ac3_masking_soft_delete.py::test_manager_phones_masked_in_middle_four[xlsx]",
+        "tests/test_ac4_audit.py::test_audit_file_rows_are_recomputed_from_the_artifacts"
       ]
     },
     {
@@ -109,9 +111,10 @@
     {
       "mutation": "audit_planned_row_count",
       "exit_code": 1,
-      "failed": 4,
+      "failed": 5,
       "tests": [
         "tests/test_ac4_audit.py::test_admin_export_audit_record",
+        "tests/test_ac4_audit.py::test_audit_file_rows_are_recomputed_from_the_artifacts",
         "tests/test_ac4_audit.py::test_audit_row_counts_equal_downloaded_artifacts",
         "tests/test_ac4_audit.py::test_manager_export_audit_record",
         "tests/test_ac4_audit.py::test_two_records_are_distinguishable"

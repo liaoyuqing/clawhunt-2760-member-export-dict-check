@@ -1,2 +1,2 @@
 run                          exit summary
-pytest -q (clean baseline)   0 58 passed in 3.34s
+pytest -q (clean baseline)   0 66 passed in 3.43s
