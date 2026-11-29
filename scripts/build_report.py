@@ -209,6 +209,8 @@ def main() -> int:
     # ---- demo the three diff classes with real dictionary data -----------
     demo_lines = [
         "Header diff demonstrations, using fixtures/data_dictionary_v1.json field lists.",
+        "These are synthetic broken headers built here, not output of the export service:",
+        "the exported files themselves match the dictionary with zero differences.",
         "Each block is the exact text the toolkit produces, so the failure message",
         "shown to whoever fixes the export is verifiable outside the test suite.",
         "",
@@ -220,7 +222,7 @@ def main() -> int:
             [name for name in real_contact_fields if name != "wechat"],
         ),
         (
-            "extra internal field",
+            "extra undocumented field",
             real_contact_fields + ["deleted_at"],
         ),
         (

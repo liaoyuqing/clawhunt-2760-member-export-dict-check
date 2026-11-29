@@ -1,4 +1,6 @@
 Header diff demonstrations, using fixtures/data_dictionary_v1.json field lists.
+These are synthetic broken headers built here, not output of the export service:
+the exported files themselves match the dictionary with zero differences.
 Each block is the exact text the toolkit produces, so the failure message
 shown to whoever fixes the export is verifiable outside the test suite.
 
@@ -11,7 +13,7 @@ contact.csv header vs dictionary v1.0
   order_mismatch (0): -
   duplicate_columns (0): -
 
-### extra internal field
+### extra undocumented field
 contact.csv header vs dictionary v1.0
   expected (10): id, company_id, name, title, phone, email, wechat, is_primary, created_at, updated_at
   actual   (11): id, company_id, name, title, phone, email, wechat, is_primary, created_at, updated_at, deleted_at

@@ -1,6 +1,6 @@
 # 运行报告 · 会员数据全量导出与数据字典表头核对
 
-- 生成时间：2026-11-29T04:49:56Z
+- 生成时间：2026-11-29T05:40:56Z
 - Python：3.11.9
 - 场景：企业 100 / 联系人 300（含软删除 2）/ 标签 12 / 互动 400
 
@@ -47,8 +47,8 @@ raw table count 300 exceeds the exported 298 by 2 soft-deleted rows; the statist
 
 | 导出 | 操作人 | 角色 | 范围 | 文件行数 | 合计 |
 | --- | --- | --- | --- | --- | --- |
-| exp-e420b19e416e | admin@member-space.test | org_admin | all | company=100, contact=298, tag=12, interaction=400 | 810 |
-| exp-d12dba245b1d | manager@member-space.test | member_manager | contact | contact=298 | 298 |
+| exp-60e7b4be1b7d | admin@member-space.test | org_admin | all | company=100, contact=298, tag=12, interaction=400 | 810 |
+| exp-238fcc59dfeb | manager@member-space.test | member_manager | contact | contact=298 | 298 |
 
 ## 5 证据文件
 

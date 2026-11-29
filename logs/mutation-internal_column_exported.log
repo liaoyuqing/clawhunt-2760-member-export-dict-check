@@ -1,4 +1,4 @@
-generated_at: 2026-11-29T04:49:08Z
+generated_at: 2026-11-29T05:41:50Z
 python: 3.11.9
 platform: Windows 10
 command: python -m pytest -q
@@ -6,7 +6,7 @@ command: python -m pytest -q
 ================================== FAILURES ===================================
 _________________ test_header_matches_dictionary[csv-contact] _________________
 
-full_export = ExportRun(job_id='80d99e2f-00ed-4206-baf1-a81ba1a9e0d3', export_id='exp-71adf2e65893', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+full_export = ExportRun(job_id='d8aa590a-8115-41ec-82ba-3bb17ef24e22', export_id='exp-aebe205a9ce9', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
 dictionary = {'dictionary_version': '1.0', 'frozen_at': '2026-11-02', 'notes': ['field names are compared verbatim: no case folding...ect carries the platform audit columns id / created_at / updated_at'], 'object_version': 'member-space-export-v1', ...}
 object_name = 'contact', fmt = 'csv'
 
@@ -30,7 +30,7 @@ E        +  where False = HeaderDiff(object_name='contact', fmt='csv', expected=
 tests\test_ac2_dictionary.py:38: AssertionError
 ________________ test_header_matches_dictionary[xlsx-contact] _________________
 
-full_export = ExportRun(job_id='80d99e2f-00ed-4206-baf1-a81ba1a9e0d3', export_id='exp-71adf2e65893', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+full_export = ExportRun(job_id='d8aa590a-8115-41ec-82ba-3bb17ef24e22', export_id='exp-aebe205a9ce9', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
 dictionary = {'dictionary_version': '1.0', 'frozen_at': '2026-11-02', 'notes': ['field names are compared verbatim: no case folding...ect carries the platform audit columns id / created_at / updated_at'], 'object_version': 'member-space-export-v1', ...}
 object_name = 'contact', fmt = 'xlsx'
 
@@ -54,7 +54,7 @@ E        +  where False = HeaderDiff(object_name='contact', fmt='xlsx', expected
 tests\test_ac2_dictionary.py:38: AssertionError
 ________________ test_header_order_matches_dictionary_exactly _________________
 
-full_export = ExportRun(job_id='80d99e2f-00ed-4206-baf1-a81ba1a9e0d3', export_id='exp-71adf2e65893', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+full_export = ExportRun(job_id='d8aa590a-8115-41ec-82ba-3bb17ef24e22', export_id='exp-aebe205a9ce9', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
 dictionary = {'dictionary_version': '1.0', 'frozen_at': '2026-11-02', 'notes': ['field names are compared verbatim: no case folding...ect carries the platform audit columns id / created_at / updated_at'], 'object_version': 'member-space-export-v1', ...}
 
     def test_header_order_matches_dictionary_exactly(full_export, dictionary):
@@ -73,4 +73,4 @@ tests\test_ac2_dictionary.py:49: AssertionError
 FAILED tests/test_ac2_dictionary.py::test_header_matches_dictionary[csv-contact]
 FAILED tests/test_ac2_dictionary.py::test_header_matches_dictionary[xlsx-contact]
 FAILED tests/test_ac2_dictionary.py::test_header_order_matches_dictionary_exactly
-3 failed, 47 passed in 1.19s
+3 failed, 47 passed in 1.27s

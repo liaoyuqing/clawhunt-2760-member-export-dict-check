@@ -121,6 +121,18 @@ audit_planned_row_count      4 tests fail
 | S2-IAM（身份、角色与数据范围） | `app/main.py` 的 `current_account()`，把 Bearer 令牌当作账号键 | 换成真实令牌校验；`org_admin` / `member_manager` / `viewer` 三个角色名与 `/api/v1/iam/me` 响应结构保持不变 |
 | S2-AUDIT（审计日志） | `app/service.py` 的 `_write_audit()` 与 `GET /api/v1/audit/logs` | 换成审计服务写入与查询；记录字段 `operator / operator_role / scope / objects / file_rows / row_count / export_id / status / created_at` 是断言依赖的契约 |
 
+### 6.1 访问控制与数据边界
+
+| 接口 | 允许的角色 | 其它角色 | 用例 |
+| --- | --- | --- | --- |
+| `POST /admin/export`（scope=all） | 仅 `org_admin` | 403 | `test_manager_cannot_start_a_full_export` |
+| `POST /admin/export`（scope=contact） | `org_admin`、`member_manager` | 403 | `test_viewer_cannot_export_contacts` |
+| `GET /api/v1/export/statistics`（scope=all） | 仅 `org_admin` | 403 | `test_manager_cannot_start_a_full_export` 同一角色校验路径 |
+| `GET /api/v1/audit/logs` | 仅 `org_admin` | 403 | `test_audit_query_requires_administrator` |
+| `GET /admin/export/{job_id}` 与文件下载 | 需持有该 `job_id` 与账号令牌，文件名必须在本次作业清单内 | 404 / 409 | `app/main.py` 的 `job_status` / `download` |
+
+数据边界：导出只写出字典 v1.0 收录的 35 个字段（`fixtures/data_dictionary_v1.json`），`deleted_at` 等内部列不进入任何产物，AC2 的 `extra` 断言把这条钉死；软删除记录在查询条件层面就被排除，不靠导出后过滤。审计记录只保留操作人、角色、范围与行数，不含手机号等明文个人信息。
+
 导出口本身的契约（`POST /admin/export`、`GET /admin/export/{job_id}`、`GET /admin/export/{job_id}/files/{filename}`、`GET /api/v1/export/statistics`）也在这三个桩之上保持不变；
 真实服务接入后，只要接口形状与字段名一致，`tests/` 与 `exportkit/` 不需要改动。
 
