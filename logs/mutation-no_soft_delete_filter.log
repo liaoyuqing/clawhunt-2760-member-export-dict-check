@@ -1,4 +1,4 @@
-generated_at: 2026-11-29T07:31:09Z
+generated_at: 2026-12-04T06:54:24Z
 python: 3.11.9
 platform: Windows 10
 command: python -m pytest -q
@@ -7,7 +7,7 @@ command: python -m pytest -q
 ================================== FAILURES ===================================
 _______________ test_expected_volumes_for_the_baseline_scenario _______________
 
-full_export = ExportRun(job_id='848e79bb-0a46-4df2-8e75-fbc3bd816835', export_id='exp-6f041dd9ec90', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+full_export = ExportRun(job_id='93efcd97-0ca5-40b0-9596-18bd92264bfb', export_id='exp-eb8225b06eb0', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
 baseline = {'companies': [Company(id='00000000-0000-0000-0000-0000000003e8', org_id='11111111-1111-4111-8111-111111111111', site_...术总监', phone='13800130125', email='contact0126@example.test', wechat='wx_demo_0126', is_primary=False, remark='')], ...}
 
     def test_expected_volumes_for_the_baseline_scenario(full_export, baseline):
@@ -26,7 +26,7 @@ E        +  and   2 = len([Contact(id='00000000-0000-0000-0000-0000000186a7', or
 tests\test_ac1_row_counts.py:113: AssertionError
 _______________ test_manager_phones_masked_in_middle_four[csv] ________________
 
-manager_export = ExportRun(job_id='f9f690c2-dfcc-4ae4-a7df-d033ee3f5d23', export_id='exp-d25fa38b9298', scope='contact', operator='mana...12:03:00Z']], physical_lines=301, declared_dimension=(301, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+manager_export = ExportRun(job_id='e3e4619c-b859-41b5-ae4d-f571dbe25db6', export_id='exp-7c9fe79a965d', scope='contact', operator='mana...12:03:00Z']], physical_lines=301, declared_dimension=(301, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
 baseline = {'companies': [Company(id='00000000-0000-0000-0000-0000000003e8', org_id='11111111-1111-4111-8111-111111111111', site_...术总监', phone='13800130125', email='contact0126@example.test', wechat='wx_demo_0126', is_primary=False, remark='')], ...}
 fmt = 'csv'
 
@@ -43,7 +43,7 @@ E        +  where 300 = MaskCheck(total=300, masked_ok=300, failures=[]).total
 tests\test_ac3_masking_soft_delete.py:43: AssertionError
 _______________ test_manager_phones_masked_in_middle_four[xlsx] _______________
 
-manager_export = ExportRun(job_id='f9f690c2-dfcc-4ae4-a7df-d033ee3f5d23', export_id='exp-d25fa38b9298', scope='contact', operator='mana...12:03:00Z']], physical_lines=301, declared_dimension=(301, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+manager_export = ExportRun(job_id='e3e4619c-b859-41b5-ae4d-f571dbe25db6', export_id='exp-7c9fe79a965d', scope='contact', operator='mana...12:03:00Z']], physical_lines=301, declared_dimension=(301, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
 baseline = {'companies': [Company(id='00000000-0000-0000-0000-0000000003e8', org_id='11111111-1111-4111-8111-111111111111', site_...术总监', phone='13800130125', email='contact0126@example.test', wechat='wx_demo_0126', is_primary=False, remark='')], ...}
 fmt = 'xlsx'
 
@@ -60,8 +60,8 @@ E        +  where 300 = MaskCheck(total=300, masked_ok=300, failures=[]).total
 tests\test_ac3_masking_soft_delete.py:43: AssertionError
 _____________ test_soft_deleted_contacts_absent_from_contact_file _____________
 
-full_export = ExportRun(job_id='848e79bb-0a46-4df2-8e75-fbc3bd816835', export_id='exp-6f041dd9ec90', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
-manager_export = ExportRun(job_id='f9f690c2-dfcc-4ae4-a7df-d033ee3f5d23', export_id='exp-d25fa38b9298', scope='contact', operator='mana...12:03:00Z']], physical_lines=301, declared_dimension=(301, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+full_export = ExportRun(job_id='93efcd97-0ca5-40b0-9596-18bd92264bfb', export_id='exp-eb8225b06eb0', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+manager_export = ExportRun(job_id='e3e4619c-b859-41b5-ae4d-f571dbe25db6', export_id='exp-7c9fe79a965d', scope='contact', operator='mana...12:03:00Z']], physical_lines=301, declared_dimension=(301, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
 baseline = {'companies': [Company(id='00000000-0000-0000-0000-0000000003e8', org_id='11111111-1111-4111-8111-111111111111', site_...术总监', phone='13800130125', email='contact0126@example.test', wechat='wx_demo_0126', is_primary=False, remark='')], ...}
 
     def test_soft_deleted_contacts_absent_from_contact_file(full_export, manager_export, baseline):
@@ -77,7 +77,7 @@ E               assert not ({'00000000-0000-0000-0000-0000000186a0', '00000000-0
 tests\test_ac3_masking_soft_delete.py:93: AssertionError
 ______________ test_soft_deleted_contacts_absent_from_every_file ______________
 
-full_export = ExportRun(job_id='848e79bb-0a46-4df2-8e75-fbc3bd816835', export_id='exp-6f041dd9ec90', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+full_export = ExportRun(job_id='93efcd97-0ca5-40b0-9596-18bd92264bfb', export_id='exp-eb8225b06eb0', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
 baseline = {'companies': [Company(id='00000000-0000-0000-0000-0000000003e8', org_id='11111111-1111-4111-8111-111111111111', site_...术总监', phone='13800130125', email='contact0126@example.test', wechat='wx_demo_0126', is_primary=False, remark='')], ...}
 
     def test_soft_deleted_contacts_absent_from_every_file(full_export, baseline):
@@ -104,7 +104,7 @@ E                     ...Full output truncated (291 lines hidden), use '-vv' to 
 tests\test_ac3_masking_soft_delete.py:102: AssertionError
 ________________ test_contact_count_is_two_short_of_the_table _________________
 
-full_export = ExportRun(job_id='848e79bb-0a46-4df2-8e75-fbc3bd816835', export_id='exp-6f041dd9ec90', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+full_export = ExportRun(job_id='93efcd97-0ca5-40b0-9596-18bd92264bfb', export_id='exp-eb8225b06eb0', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
 baseline = {'companies': [Company(id='00000000-0000-0000-0000-0000000003e8', org_id='11111111-1111-4111-8111-111111111111', site_...术总监', phone='13800130125', email='contact0126@example.test', wechat='wx_demo_0126', is_primary=False, remark='')], ...}
 
     def test_contact_count_is_two_short_of_the_table(full_export, baseline):
@@ -118,9 +118,9 @@ E       assert (300 - 300) == 2
 tests\test_ac3_masking_soft_delete.py:112: AssertionError
 ____________________ test_two_records_are_distinguishable _____________________
 
-full_export = ExportRun(job_id='848e79bb-0a46-4df2-8e75-fbc3bd816835', export_id='exp-6f041dd9ec90', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
-manager_export = ExportRun(job_id='f9f690c2-dfcc-4ae4-a7df-d033ee3f5d23', export_id='exp-d25fa38b9298', scope='contact', operator='mana...12:03:00Z']], physical_lines=301, declared_dimension=(301, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
-audit_records = [{'action': 'export', 'created_at': '2026-11-29T07:31:16.381931Z', 'export_id': 'exp-6f041dd9ec90', 'file_rows': {'com...rt', 'created_at': '2026-11-29T07:31:16.969623Z', 'export_id': 'exp-d25fa38b9298', 'file_rows': {'contact': 300}, ...}]
+full_export = ExportRun(job_id='93efcd97-0ca5-40b0-9596-18bd92264bfb', export_id='exp-eb8225b06eb0', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+manager_export = ExportRun(job_id='e3e4619c-b859-41b5-ae4d-f571dbe25db6', export_id='exp-7c9fe79a965d', scope='contact', operator='mana...12:03:00Z']], physical_lines=301, declared_dimension=(301, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+audit_records = [{'action': 'export', 'created_at': '2026-12-04T06:54:36.892729Z', 'export_id': 'exp-eb8225b06eb0', 'file_rows': {'com...rt', 'created_at': '2026-12-04T06:54:38.490389Z', 'export_id': 'exp-7c9fe79a965d', 'file_rows': {'contact': 300}, ...}]
 
     def test_two_records_are_distinguishable(full_export, manager_export, audit_records):
         check = check_two_exports(audit_records, full_export.export_id, manager_export.export_id)
@@ -141,7 +141,7 @@ E       assert 300 == 298
 tests\test_ac4_audit.py:72: AssertionError
 ___________ test_export_rows_are_derived_from_the_scenario[contact] ___________
 
-client = <httpx.Client object at 0x000001A8FEB94310>
+client = <httpx.Client object at 0x0000019E4E8DBF10>
 admin_headers = {'Authorization': 'Bearer admin@member-space.test'}
 object_name = 'contact'
 
@@ -170,4 +170,4 @@ FAILED tests/test_ac3_masking_soft_delete.py::test_soft_deleted_contacts_absent_
 FAILED tests/test_ac3_masking_soft_delete.py::test_contact_count_is_two_short_of_the_table
 FAILED tests/test_ac4_audit.py::test_two_records_are_distinguishable - assert...
 FAILED tests/test_reproducibility.py::test_export_rows_are_derived_from_the_scenario[contact]
-8 failed, 65 passed in 4.34s
+8 failed, 65 passed in 6.66s

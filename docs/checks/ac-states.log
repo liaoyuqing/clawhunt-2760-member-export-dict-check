@@ -33,5 +33,5 @@ AC4  contact export audit fields consistent     true               true         
 AC4  two exports distinguishable                true               true               PASS   logs/ac-evidence.json
 
 total_checks=31 passed=31 failed=0
-generated_at=2026-11-29T07:31:08Z
+generated_at=2026-12-04T06:53:16Z
 python=3.11.9

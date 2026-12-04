@@ -1,4 +1,4 @@
-generated_at: 2026-11-29T07:31:09Z
+generated_at: 2026-12-04T06:54:24Z
 python: 3.11.9
 platform: Windows 10
 command: python -m pytest -q
@@ -7,7 +7,7 @@ command: python -m pytest -q
 ================================== FAILURES ===================================
 ________________ test_reverse_control_bom_is_actually_present _________________
 
-full_export = ExportRun(job_id='d85af1b1-2368-4101-a8b1-50c8adbc4418', export_id='exp-fa4b9db11aa3', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+full_export = ExportRun(job_id='7b86cb6c-9c84-4199-9896-66d2659b0749', export_id='exp-468acf4250f6', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
 
     def test_reverse_control_bom_is_actually_present(full_export):
         """The BOM that AC2 must strip is really in the bytes, not assumed."""
@@ -16,10 +16,10 @@ full_export = ExportRun(job_id='d85af1b1-2368-4101-a8b1-50c8adbc4418', export_id
 >           assert payload.startswith(b"\xef\xbb\xbf"), object_name
 E           AssertionError: company
 E           assert False
-E            +  where False = <built-in method startswith of bytes object at 0x00000167CB8BE390>(b'\xef\xbb\xbf')
-E            +    where <built-in method startswith of bytes object at 0x00000167CB8BE390> = b'id,name,unified_social_credit_code,industry,member_level,city,contact_count,interaction_count,created_at,updated_at\...b2\xe8\x83\xbd\xe6\xba\x90,gold,\xe7\xa4\xba\xe4\xbe\x8b\xe5\xb8\x82,3,4,2026-11-06T12:00:00Z,2026-11-06T12:05:00Z\r\n'.startswith
+E            +  where False = <built-in method startswith of bytes object at 0x000002A0777B9020>(b'\xef\xbb\xbf')
+E            +    where <built-in method startswith of bytes object at 0x000002A0777B9020> = b'id,name,unified_social_credit_code,industry,member_level,city,contact_count,interaction_count,created_at,updated_at\...b2\xe8\x83\xbd\xe6\xba\x90,gold,\xe7\xa4\xba\xe4\xbe\x8b\xe5\xb8\x82,3,4,2026-11-06T12:00:00Z,2026-11-06T12:05:00Z\r\n'.startswith
 
 tests\test_ac1_row_counts.py:153: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/test_ac1_row_counts.py::test_reverse_control_bom_is_actually_present
-1 failed, 72 passed in 4.20s
+1 failed, 72 passed in 6.37s

@@ -36,11 +36,13 @@ python -m pytest -q
 ```bash
 python scripts/build_report.py
 python scripts/run_matrix.py
+python scripts/check_asgi_loop.py
 ```
 
 `build_report.py` 跑真实导出流程并写 `reports/run-report.md`、`logs/ac-evidence.json`、`docs/checks/ac-states.log`；
-`run_matrix.py` 跑干净用例并逐个注入 10 个产品缺陷，写 `logs/mutation-*.log` 与 `logs/mutation-matrix.json`。
-两个脚本都以退出码 0 表示通过（`run_matrix.py` 还要求没有任何缺陷存活）。
+`run_matrix.py` 跑干净用例并逐个注入 10 个产品缺陷，写 `logs/mutation-*.log` 与 `logs/mutation-matrix.json`；
+`check_asgi_loop.py` 复核测试客户端以单事件循环复用 ASGI 应用（避免每次请求重建循环导致的偶发挂起），产物 `docs/checks/asgi-loop-reuse.log`、`logs/verdict.log`。
+三个脚本都以退出码 0 表示通过（`run_matrix.py` 还要求没有任何缺陷存活；`check_asgi_loop.py` 要求 `verdict=PASS`）。
 
 可选：手工起服务观察接口（端口用环境变量或命令行参数指定，不写死在代码里）
 
@@ -64,7 +66,7 @@ exportkit/      导出比对工具函数（本次交付物之一）
 fixtures/       data_dictionary_v1.json（数据字典 v1.0）
 tests/          73 条用例：4 个 AC 文件 59 条 + 可复现性 8 条 + 密钥卫生 4 条 + 导出安全 2 条
 mutations/      缺陷注入插件，仅用于证明用例会变红
-scripts/        build_report.py / run_matrix.py
+scripts/        build_report.py / run_matrix.py / check_asgi_loop.py
 logs/           真实 stdout、退出码、变异矩阵、AC 证据 JSON
 docs/checks/    机器可读的 AC 状态日志与表头差异演示
 reports/        run-report.md（运行报告，本次交付物之一）
@@ -122,7 +124,7 @@ reports/        run-report.md（运行报告，本次交付物之一）
 | 用例 | 守什么 |
 | --- | --- |
 | `test_repository_carries_no_secret_literals` | 扫描仓库里每个文件，命中平台令牌、GitHub 令牌、云厂商密钥 ID、私钥块、IM 令牌、被赋值的 password/secret 就失败 |
-| `test_conftest_credentials_are_account_identifiers_not_secrets` | 用例里出现的串是 IAM 桩的**账号标识**（`xxx@member-space.test`），不是口令；它们与 `store.ACCOUNTS` 一一对应 |
+| `test_conftest_credentials_are_account_identifiers_not_secrets` | 用例里出现的串是 IAM 桩的**账号标识**（如 `manager@member-space.test`），不是口令；它们与 `store.ACCOUNTS` 一一对应 |
 | `test_settings_come_from_the_environment_only` | `app/config.py` 每一行赋值都必须来自 `os.environ.get()`，不允许写死默认配置 |
 | `test_environment_overrides_are_honoured` | 设了环境变量就必须生效（改 `MEMBER_EXPORT_PHONE_PREFIX` 后重载模块，值随之变化） |
 

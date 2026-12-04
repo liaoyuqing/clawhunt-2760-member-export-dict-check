@@ -1,4 +1,4 @@
-generated_at: 2026-11-29T07:31:09Z
+generated_at: 2026-12-04T06:54:24Z
 python: 3.11.9
 platform: Windows 10
 command: python -m pytest -q
@@ -7,8 +7,8 @@ command: python -m pytest -q
 ================================== FAILURES ===================================
 _______________________ test_admin_export_audit_record ________________________
 
-full_export = ExportRun(job_id='2e26a3bf-5231-4f88-bec2-af76e0300090', export_id='exp-c8ffd696223b', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
-audit_records = [{'action': 'export', 'created_at': '2026-11-29T07:32:09.223086Z', 'export_id': 'exp-c8ffd696223b', 'file_rows': {'com...rt', 'created_at': '2026-11-29T07:32:09.639855Z', 'export_id': 'exp-91bf6bcaf5f4', 'file_rows': {'contact': 300}, ...}]
+full_export = ExportRun(job_id='ae2fac14-cf50-4d7f-9d6a-6bed7813495d', export_id='exp-eedfc2cee305', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+audit_records = [{'action': 'export', 'created_at': '2026-12-04T06:56:12.057472Z', 'export_id': 'exp-eedfc2cee305', 'file_rows': {'com...rt', 'created_at': '2026-12-04T06:56:12.544815Z', 'export_id': 'exp-bb6cbc5943fc', 'file_rows': {'contact': 300}, ...}]
 
     def test_admin_export_audit_record(full_export, audit_records):
         expected_rows = full_export.row_counts_from_files()
@@ -32,8 +32,8 @@ E        +  where False = AuditCheck(problems=['file_rows[company] is 300, artif
 tests\test_ac4_audit.py:41: AssertionError
 ______________________ test_manager_export_audit_record _______________________
 
-manager_export = ExportRun(job_id='b589455e-97c5-4985-ace2-307ec1fbf6e7', export_id='exp-91bf6bcaf5f4', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
-audit_records = [{'action': 'export', 'created_at': '2026-11-29T07:32:09.223086Z', 'export_id': 'exp-c8ffd696223b', 'file_rows': {'com...rt', 'created_at': '2026-11-29T07:32:09.639855Z', 'export_id': 'exp-91bf6bcaf5f4', 'file_rows': {'contact': 300}, ...}]
+manager_export = ExportRun(job_id='d93921d6-47b9-4099-bc7a-e8d655601950', export_id='exp-bb6cbc5943fc', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+audit_records = [{'action': 'export', 'created_at': '2026-12-04T06:56:12.057472Z', 'export_id': 'exp-eedfc2cee305', 'file_rows': {'com...rt', 'created_at': '2026-12-04T06:56:12.544815Z', 'export_id': 'exp-bb6cbc5943fc', 'file_rows': {'contact': 300}, ...}]
 
     def test_manager_export_audit_record(manager_export, audit_records):
         expected_rows = manager_export.row_counts_from_files()
@@ -54,9 +54,9 @@ E        +  where False = AuditCheck(problems=['file_rows[contact] is 300, artif
 tests\test_ac4_audit.py:55: AssertionError
 ____________________ test_two_records_are_distinguishable _____________________
 
-full_export = ExportRun(job_id='2e26a3bf-5231-4f88-bec2-af76e0300090', export_id='exp-c8ffd696223b', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
-manager_export = ExportRun(job_id='b589455e-97c5-4985-ace2-307ec1fbf6e7', export_id='exp-91bf6bcaf5f4', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
-audit_records = [{'action': 'export', 'created_at': '2026-11-29T07:32:09.223086Z', 'export_id': 'exp-c8ffd696223b', 'file_rows': {'com...rt', 'created_at': '2026-11-29T07:32:09.639855Z', 'export_id': 'exp-91bf6bcaf5f4', 'file_rows': {'contact': 300}, ...}]
+full_export = ExportRun(job_id='ae2fac14-cf50-4d7f-9d6a-6bed7813495d', export_id='exp-eedfc2cee305', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+manager_export = ExportRun(job_id='d93921d6-47b9-4099-bc7a-e8d655601950', export_id='exp-bb6cbc5943fc', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+audit_records = [{'action': 'export', 'created_at': '2026-12-04T06:56:12.057472Z', 'export_id': 'exp-eedfc2cee305', 'file_rows': {'com...rt', 'created_at': '2026-12-04T06:56:12.544815Z', 'export_id': 'exp-bb6cbc5943fc', 'file_rows': {'contact': 300}, ...}]
 
     def test_two_records_are_distinguishable(full_export, manager_export, audit_records):
         check = check_two_exports(audit_records, full_export.export_id, manager_export.export_id)
@@ -73,17 +73,17 @@ audit_records = [{'action': 'export', 'created_at': '2026-11-29T07:32:09.223086Z
 >       assert admin_record["row_count"] == sum(full_export.row_counts_from_files().values())
 E       AssertionError: assert 1200 == 810
 E        +  where 810 = sum(dict_values([100, 298, 12, 400]))
-E        +    where dict_values([100, 298, 12, 400]) = <built-in method values of dict object at 0x000001F8FF47D440>()
-E        +      where <built-in method values of dict object at 0x000001F8FF47D440> = {'company': 100, 'contact': 298, 'interaction': 400, 'tag': 12}.values
+E        +    where dict_values([100, 298, 12, 400]) = <built-in method values of dict object at 0x000001EE271BA8C0>()
+E        +      where <built-in method values of dict object at 0x000001EE271BA8C0> = {'company': 100, 'contact': 298, 'interaction': 400, 'tag': 12}.values
 E        +        where {'company': 100, 'contact': 298, 'interaction': 400, 'tag': 12} = row_counts_from_files()
-E        +          where row_counts_from_files = ExportRun(job_id='2e26a3bf-5231-4f88-bec2-af76e0300090', export_id='exp-c8ffd696223b', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])}).row_counts_from_files
+E        +          where row_counts_from_files = ExportRun(job_id='ae2fac14-cf50-4d7f-9d6a-6bed7813495d', export_id='exp-eedfc2cee305', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])}).row_counts_from_files
 
 tests\test_ac4_audit.py:71: AssertionError
 ______________ test_audit_row_counts_equal_downloaded_artifacts _______________
 
-full_export = ExportRun(job_id='2e26a3bf-5231-4f88-bec2-af76e0300090', export_id='exp-c8ffd696223b', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
-manager_export = ExportRun(job_id='b589455e-97c5-4985-ace2-307ec1fbf6e7', export_id='exp-91bf6bcaf5f4', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
-audit_records = [{'action': 'export', 'created_at': '2026-11-29T07:32:09.223086Z', 'export_id': 'exp-c8ffd696223b', 'file_rows': {'com...rt', 'created_at': '2026-11-29T07:32:09.639855Z', 'export_id': 'exp-91bf6bcaf5f4', 'file_rows': {'contact': 300}, ...}]
+full_export = ExportRun(job_id='ae2fac14-cf50-4d7f-9d6a-6bed7813495d', export_id='exp-eedfc2cee305', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+manager_export = ExportRun(job_id='d93921d6-47b9-4099-bc7a-e8d655601950', export_id='exp-bb6cbc5943fc', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+audit_records = [{'action': 'export', 'created_at': '2026-12-04T06:56:12.057472Z', 'export_id': 'exp-eedfc2cee305', 'file_rows': {'com...rt', 'created_at': '2026-12-04T06:56:12.544815Z', 'export_id': 'exp-bb6cbc5943fc', 'file_rows': {'contact': 300}, ...}]
 
     def test_audit_row_counts_equal_downloaded_artifacts(full_export, manager_export, audit_records):
         """The most valuable assertion: the log records what was written, not what was planned."""
@@ -98,9 +98,9 @@ E               assert 300 == 100
 tests\test_ac4_audit.py:81: AssertionError
 ___________ test_audit_file_rows_are_recomputed_from_the_artifacts ____________
 
-full_export = ExportRun(job_id='2e26a3bf-5231-4f88-bec2-af76e0300090', export_id='exp-c8ffd696223b', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
-manager_export = ExportRun(job_id='b589455e-97c5-4985-ace2-307ec1fbf6e7', export_id='exp-91bf6bcaf5f4', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
-audit_records = [{'action': 'export', 'created_at': '2026-11-29T07:32:09.223086Z', 'export_id': 'exp-c8ffd696223b', 'file_rows': {'com...rt', 'created_at': '2026-11-29T07:32:09.639855Z', 'export_id': 'exp-91bf6bcaf5f4', 'file_rows': {'contact': 300}, ...}]
+full_export = ExportRun(job_id='ae2fac14-cf50-4d7f-9d6a-6bed7813495d', export_id='exp-eedfc2cee305', scope='all', operator='admin@me...T12:03:00Z']], physical_lines=401, declared_dimension=(401, 9), bom_present=False, bom_trap_header_cell='', notes=[])})
+manager_export = ExportRun(job_id='d93921d6-47b9-4099-bc7a-e8d655601950', export_id='exp-bb6cbc5943fc', scope='contact', operator='mana...12:03:00Z']], physical_lines=299, declared_dimension=(299, 10), bom_present=False, bom_trap_header_cell='', notes=[])})
+audit_records = [{'action': 'export', 'created_at': '2026-12-04T06:56:12.057472Z', 'export_id': 'exp-eedfc2cee305', 'file_rows': {'com...rt', 'created_at': '2026-12-04T06:56:12.544815Z', 'export_id': 'exp-bb6cbc5943fc', 'file_rows': {'contact': 300}, ...}]
 
     def test_audit_file_rows_are_recomputed_from_the_artifacts(full_export, manager_export, audit_records):
         """file_rows must equal the row counts of the files actually downloaded.
@@ -145,4 +145,4 @@ FAILED tests/test_ac4_audit.py::test_manager_export_audit_record - AssertionE...
 FAILED tests/test_ac4_audit.py::test_two_records_are_distinguishable - Assert...
 FAILED tests/test_ac4_audit.py::test_audit_row_counts_equal_downloaded_artifacts
 FAILED tests/test_ac4_audit.py::test_audit_file_rows_are_recomputed_from_the_artifacts
-5 failed, 68 passed in 4.39s
+5 failed, 68 passed in 7.37s
